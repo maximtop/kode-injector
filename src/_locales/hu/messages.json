@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "A beépített demó tartalmát nem sikerült betölteni. Telepítse újra a Kode Injectort, és próbálja újra." },
     "demo_error_open_failed": { "message": "A Safari nem tudta megnyitni a(z) %site% oldalt. Futtassa újra a demót." },
     "settings_demo_title": { "message": "Beépített demó" },
-    "settings_demo_link": { "message": "Próbálja ki a beépített demót a Szabályok oldalon" }
+    "settings_demo_link": { "message": "Próbálja ki a beépített demót a Szabályok oldalon" },
+    "tab_about": { "message": "Névjegy" },
+    "about_version": { "message": "Verzió: %version%" },
+    "about_whats_new": { "message": "Újdonságok" },
+    "about_report_issue": { "message": "Probléma bejelentése" },
+    "about_privacy_policy": { "message": "Adatvédelmi irányelvek" },
+    "about_license": { "message": "Licenc" }
 }

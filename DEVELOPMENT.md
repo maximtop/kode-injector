@@ -318,7 +318,7 @@ src/
       index.ts              # Runs at document_start; requests injection code
     options/
       index.tsx             # Options page root
-      components/            # OptionsApp, Topbar, InjectionsView, RuleEditorModal, SettingsView, Footer
+      components/            # OptionsApp, Topbar, InjectionsView, RuleEditorModal, SettingsView, AboutView, Footer
       stores/InjectionsStore.ts, RootStore.ts
     popup/
       index.tsx             # Popup root

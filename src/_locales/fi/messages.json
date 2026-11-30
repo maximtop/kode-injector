@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Sisäänrakennetun demon sisältöä ei voitu ladata. Asenna Kode Injector uudelleen ja yritä uudelleen." },
     "demo_error_open_failed": { "message": "Safari ei voinut avata sivustoa %site%. Suorita demo uudelleen." },
     "settings_demo_title": { "message": "Sisäänrakennettu demo" },
-    "settings_demo_link": { "message": "Kokeile sisäänrakennettua demoa Säännöt-sivulla" }
+    "settings_demo_link": { "message": "Kokeile sisäänrakennettua demoa Säännöt-sivulla" },
+    "tab_about": { "message": "Tietoja" },
+    "about_version": { "message": "Versio %version%" },
+    "about_whats_new": { "message": "Uutta" },
+    "about_report_issue": { "message": "Ilmoita ongelmasta" },
+    "about_privacy_policy": { "message": "Tietosuojakäytäntö" },
+    "about_license": { "message": "Lisenssi" }
 }

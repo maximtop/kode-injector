@@ -46,6 +46,7 @@ import {
     saveRuleWithSafariAuthorization,
 } from '../../safari-rule-authorization';
 import { rootStore } from '../../stores/RootStore';
+import { AboutView } from '../AboutView';
 import { Footer } from '../Footer';
 import { InjectionsView } from '../InjectionsView';
 import { RuleEditorModal } from '../RuleEditorModal';
@@ -337,6 +338,9 @@ export const OptionsApp = observer(() => {
                                 <Tabs.Tab value={OPTIONS_TABS.SETTINGS}>
                                     {translator.getMessage('tab_settings')}
                                 </Tabs.Tab>
+                                <Tabs.Tab value={OPTIONS_TABS.ABOUT}>
+                                    {translator.getMessage('tab_about')}
+                                </Tabs.Tab>
                             </Tabs.List>
                         </div>
                     </div>
@@ -384,6 +388,9 @@ export const OptionsApp = observer(() => {
                                 onOpenExtensionSettings={openBrowserExtensionSettings}
                                 onOpenDemo={() => setActiveTab(OPTIONS_TABS.INJECTIONS)}
                             />
+                        </Tabs.Panel>
+                        <Tabs.Panel value={OPTIONS_TABS.ABOUT}>
+                            <AboutView />
                         </Tabs.Panel>
                     </main>
                 </Tabs>

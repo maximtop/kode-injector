@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Nie udało się wczytać treści wbudowanego demo. Zainstaluj Kode Injector ponownie i spróbuj jeszcze raz." },
     "demo_error_open_failed": { "message": "Safari nie mogło otworzyć %site%. Uruchom demo ponownie." },
     "settings_demo_title": { "message": "Wbudowane demo" },
-    "settings_demo_link": { "message": "Wypróbuj wbudowane demo na stronie Reguły" }
+    "settings_demo_link": { "message": "Wypróbuj wbudowane demo na stronie Reguły" },
+    "tab_about": { "message": "O rozszerzeniu" },
+    "about_version": { "message": "Wersja %version%" },
+    "about_whats_new": { "message": "Co nowego" },
+    "about_report_issue": { "message": "Zgłoś problem" },
+    "about_privacy_policy": { "message": "Polityka prywatności" },
+    "about_license": { "message": "Licencja" }
 }

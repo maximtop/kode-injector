@@ -594,5 +594,29 @@
     "settings_demo_link": {
         "message": "Try the built-in demo on the Rules page",
         "description": "Settings link that opens the Rules tab with the demo card."
+    },
+    "tab_about": {
+        "message": "About",
+        "description": "Options page tab with version, project links, and license information."
+    },
+    "about_version": {
+        "message": "Version %version%",
+        "description": "Version line on the About tab. %version% is the extension version number, for example 1.2.3."
+    },
+    "about_whats_new": {
+        "message": "What's new",
+        "description": "About tab link to the release notes of all versions."
+    },
+    "about_report_issue": {
+        "message": "Report an issue",
+        "description": "About tab link that opens a new bug report or feature request."
+    },
+    "about_privacy_policy": {
+        "message": "Privacy policy",
+        "description": "About tab link to the privacy policy."
+    },
+    "about_license": {
+        "message": "License",
+        "description": "About tab link to the software license text."
     }
 }

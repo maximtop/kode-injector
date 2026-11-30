@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Det inbyggda demoinnehållet kunde inte läsas in. Installera om Kode Injector och försök igen." },
     "demo_error_open_failed": { "message": "Safari kunde inte öppna %site%. Kör demon igen." },
     "settings_demo_title": { "message": "Inbyggd demo" },
-    "settings_demo_link": { "message": "Prova den inbyggda demon på sidan Regler" }
+    "settings_demo_link": { "message": "Prova den inbyggda demon på sidan Regler" },
+    "tab_about": { "message": "Om" },
+    "about_version": { "message": "Version %version%" },
+    "about_whats_new": { "message": "Nyheter" },
+    "about_report_issue": { "message": "Rapportera ett problem" },
+    "about_privacy_policy": { "message": "Integritetspolicy" },
+    "about_license": { "message": "Licens" }
 }

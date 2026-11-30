@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Conținutul demo-ului încorporat nu a putut fi încărcat. Reinstalează Kode Injector și încearcă din nou." },
     "demo_error_open_failed": { "message": "Safari nu a putut deschide %site%. Rulează demo-ul din nou." },
     "settings_demo_title": { "message": "Demo încorporat" },
-    "settings_demo_link": { "message": "Încearcă demo-ul încorporat pe pagina Reguli" }
+    "settings_demo_link": { "message": "Încearcă demo-ul încorporat pe pagina Reguli" },
+    "tab_about": { "message": "Despre" },
+    "about_version": { "message": "Versiunea %version%" },
+    "about_whats_new": { "message": "Noutăți" },
+    "about_report_issue": { "message": "Raportează o problemă" },
+    "about_privacy_policy": { "message": "Politica de confidențialitate" },
+    "about_license": { "message": "Licență" }
 }

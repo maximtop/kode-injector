@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "לא ניתן לטעון את תוכן ההדגמה המובנית. התקינו מחדש את Kode Injector ונסו שוב." },
     "demo_error_open_failed": { "message": "Safari לא הצליח לפתוח את %site%. הפעילו את ההדגמה שוב." },
     "settings_demo_title": { "message": "הדגמה מובנית" },
-    "settings_demo_link": { "message": "נסו את ההדגמה המובנית בדף הכללים" }
+    "settings_demo_link": { "message": "נסו את ההדגמה המובנית בדף הכללים" },
+    "tab_about": { "message": "אודות" },
+    "about_version": { "message": "גרסה %version%" },
+    "about_whats_new": { "message": "מה חדש" },
+    "about_report_issue": { "message": "דיווח על בעיה" },
+    "about_privacy_policy": { "message": "מדיניות פרטיות" },
+    "about_license": { "message": "רישיון" }
 }

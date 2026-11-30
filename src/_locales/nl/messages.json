@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "De ingebouwde demo-inhoud kon niet worden geladen. Installeer Kode Injector opnieuw en probeer het nog eens." },
     "demo_error_open_failed": { "message": "Safari kon %site% niet openen. Start de demo opnieuw." },
     "settings_demo_title": { "message": "Ingebouwde demo" },
-    "settings_demo_link": { "message": "Probeer de ingebouwde demo op de pagina Regels" }
+    "settings_demo_link": { "message": "Probeer de ingebouwde demo op de pagina Regels" },
+    "tab_about": { "message": "Over" },
+    "about_version": { "message": "Versie %version%" },
+    "about_whats_new": { "message": "Wat is er nieuw" },
+    "about_report_issue": { "message": "Probleem melden" },
+    "about_privacy_policy": { "message": "Privacybeleid" },
+    "about_license": { "message": "Licentie" }
 }

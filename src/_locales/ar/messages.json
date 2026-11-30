@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "تعذّر تحميل محتوى العرض التوضيحي المضمّن. أعد تثبيت Kode Injector وحاول مرة أخرى." },
     "demo_error_open_failed": { "message": "تعذّر على Safari فتح %site%. شغّل العرض التوضيحي مرة أخرى." },
     "settings_demo_title": { "message": "عرض توضيحي مضمّن" },
-    "settings_demo_link": { "message": "جرّب العرض التوضيحي المضمّن في صفحة القواعد" }
+    "settings_demo_link": { "message": "جرّب العرض التوضيحي المضمّن في صفحة القواعد" },
+    "tab_about": { "message": "حول" },
+    "about_version": { "message": "الإصدار %version%" },
+    "about_whats_new": { "message": "ما الجديد" },
+    "about_report_issue": { "message": "الإبلاغ عن مشكلة" },
+    "about_privacy_policy": { "message": "سياسة الخصوصية" },
+    "about_license": { "message": "الترخيص" }
 }

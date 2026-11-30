@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Impossibile caricare il contenuto della demo integrata. Reinstalla Kode Injector e riprova." },
     "demo_error_open_failed": { "message": "Safari non è riuscito ad aprire %site%. Riavvia la demo." },
     "settings_demo_title": { "message": "Demo integrata" },
-    "settings_demo_link": { "message": "Prova la demo integrata nella pagina Regole" }
+    "settings_demo_link": { "message": "Prova la demo integrata nella pagina Regole" },
+    "tab_about": { "message": "Informazioni" },
+    "about_version": { "message": "Versione %version%" },
+    "about_whats_new": { "message": "Novità" },
+    "about_report_issue": { "message": "Segnala un problema" },
+    "about_privacy_policy": { "message": "Informativa sulla privacy" },
+    "about_license": { "message": "Licenza" }
 }

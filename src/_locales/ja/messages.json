@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "内蔵デモのコンテンツを読み込めませんでした。Kode Injector を再インストールしてやり直してください。" },
     "demo_error_open_failed": { "message": "Safari は %site% を開けませんでした。デモをもう一度実行してください。" },
     "settings_demo_title": { "message": "内蔵デモ" },
-    "settings_demo_link": { "message": "「ルール」ページで内蔵デモを試す" }
+    "settings_demo_link": { "message": "「ルール」ページで内蔵デモを試す" },
+    "tab_about": { "message": "概要" },
+    "about_version": { "message": "バージョン %version%" },
+    "about_whats_new": { "message": "新機能" },
+    "about_report_issue": { "message": "問題を報告" },
+    "about_privacy_policy": { "message": "プライバシーポリシー" },
+    "about_license": { "message": "ライセンス" }
 }
