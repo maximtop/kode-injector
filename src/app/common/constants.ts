@@ -27,6 +27,11 @@ export const MESSAGE_TYPES = {
     GET_DEMO_LAUNCH_STATE: 'get.demo.launch.state',
 } as const;
 
+/**
+ * Product name shown in the UI. Never translated.
+ */
+export const PRODUCT_NAME = 'Kode Injector';
+
 export const PROJECT_REPOSITORY_URL = 'https://github.com/maximtop/kode-injector';
 
 export const PROJECT_NEW_ISSUE_URL = `${PROJECT_REPOSITORY_URL}/issues/new`;

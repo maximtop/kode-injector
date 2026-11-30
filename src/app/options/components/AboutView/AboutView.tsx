@@ -6,6 +6,7 @@ import React from 'react';
 import browser from 'webextension-polyfill';
 
 import {
+    PRODUCT_NAME,
     PROJECT_LICENSE_URL,
     PROJECT_NEW_ISSUE_URL,
     PROJECT_PRIVACY_POLICY_URL,
@@ -67,7 +68,7 @@ export const AboutView = (): React.JSX.Element => {
             <div className="about-identity">
                 <img src="assets/img/icon-128.png" alt="" className="about-icon" />
                 <div>
-                    <h2 className="about-name">Kode Injector</h2>
+                    <h2 className="about-name">{PRODUCT_NAME}</h2>
                     <p className="about-version" data-testid="about-version">
                         {translator.getMessage('about_version', { version })}
                     </p>

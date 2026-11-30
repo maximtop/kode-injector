@@ -17,7 +17,7 @@ import {
     IconMoon,
     IconSun,
 } from '../../../common/components/icons';
-import { PROJECT_REPOSITORY_URL } from '../../../common/constants';
+import { PRODUCT_NAME, PROJECT_REPOSITORY_URL } from '../../../common/constants';
 import { StatusTone } from '../../../common/status-tone';
 import { translator } from '../../../common/translator';
 
@@ -96,7 +96,7 @@ export const Topbar = ({
             <div className="topbar-inner">
                 <h1 className="brand">
                     <img src="assets/img/icon-48.png" alt="" />
-                    Kode Injector
+                    {PRODUCT_NAME}
                 </h1>
                 <span className="topbar-spacer" />
                 <button

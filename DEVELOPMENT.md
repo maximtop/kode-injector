@@ -254,12 +254,14 @@ pnpm test:e2e:run --headed
 ```
 
 `pnpm test:e2e` builds `build/dev/chrome` and the Safari WebExtension
-resources in `build/dev/safari`, then runs two suites in an isolated temporary
-profile: the core injection test loads the Chrome build, enables file access
-only through Chromium's automation switch, adds one rule through the real
-Options UI, and verifies real local JavaScript and CSS on a matching loopback
-hostname (and nothing on a second hostname); the built-in demo test loads the
-Safari-built resources into the same headless Chromium, serves
+resources in `build/dev/safari`, then runs three suites in an isolated
+temporary profile: the core injection test loads the Chrome build, enables file
+access only through Chromium's automation switch, adds one rule through the
+real Options UI, and verifies real local JavaScript and CSS on a matching
+loopback hostname (and nothing on a second hostname); the About test opens the
+Chrome build's options page through the `?tab=about` deep link and verifies
+that the About tab shows the installed extension version; the built-in demo
+test loads the Safari-built resources into the same headless Chromium, serves
 `https://example.com/` locally through Playwright routing, and verifies one
 demo tab, one JavaScript and one CSS effect per document across 20 reloads,
 no effect in unrelated tabs, the Settings link, rule-based deactivation, and

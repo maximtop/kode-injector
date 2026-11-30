@@ -48,9 +48,6 @@ const TRANSLATOR_KEY_PATTERN = /translator\.get(?:Message|Plural)\(\s*['"]([^'"]
 const UI_ATTRIBUTE_NAMES = new Set(['title', 'placeholder', 'aria-label', 'alt']);
 
 const UI_STRING_EXEMPTIONS = new Map([
-    ['src/app/options/components/Topbar/Topbar.tsx:Kode Injector', 'Product name'],
-    ['src/app/options/components/AboutView/AboutView.tsx:Kode Injector', 'Product name'],
-    ['src/app/popup/components/Header/Header.tsx:Kode Injector', 'Product name'],
     ['src/app/options/components/RuleEditorModal/RuleEditorModal.tsx:example.com', 'Technical example'],
     ['src/app/options/components/RuleEditorModal/RuleEditorModal.tsx:file:///Users/you/overrides/patch.js', 'Technical example'],
     ['src/app/options/components/RuleEditorModal/RuleEditorModal.tsx:file:///Users/you/overrides/theme.css', 'Technical example'],
