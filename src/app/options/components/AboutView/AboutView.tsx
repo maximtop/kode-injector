@@ -2,7 +2,6 @@
  * @file About tab: product identity, version, project links, and license.
  */
 
-import React from 'react';
 import browser from 'webextension-polyfill';
 
 import {
@@ -14,6 +13,8 @@ import {
     PROJECT_REPOSITORY_URL,
 } from '../../../common/constants';
 import { translator } from '../../../common/translator';
+
+import type { JSX } from 'react';
 
 import './about-view.pcss';
 
@@ -52,7 +53,7 @@ interface AboutLink {
  *
  * @returns About tab element.
  */
-export const AboutView = (): React.JSX.Element => {
+export const AboutView = (): JSX.Element => {
     const { version } = browser.runtime.getManifest();
     const currentYear = new Date().getFullYear();
     const links: AboutLink[] = [

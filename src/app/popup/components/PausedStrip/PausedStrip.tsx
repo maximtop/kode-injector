@@ -3,7 +3,7 @@
  */
 
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 
 import { translator } from '../../../common/translator';
 import { rootStore } from '../../stores/RootStore';
@@ -13,7 +13,7 @@ import { rootStore } from '../../stores/RootStore';
  *
  * @returns Strip element or null.
  */
-export const PausedStrip = observer((): React.JSX.Element | null => {
+export const PausedStrip = observer((): JSX.Element | null => {
     const { settingsStore } = useContext(rootStore);
 
     if (settingsStore.appEnabled) {

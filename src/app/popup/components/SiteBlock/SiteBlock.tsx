@@ -5,7 +5,7 @@
 import { Switch } from '@mantine/core';
 import classNames from 'classnames';
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 
 import { getCurrentBrowserTarget } from '../../../common/browser-target';
 import { log } from '../../../common/log';
@@ -20,7 +20,7 @@ import { getSiteStatus } from './site-status';
  *
  * @returns Site block element.
  */
-export const SiteBlock = observer((): React.JSX.Element => {
+export const SiteBlock = observer((): JSX.Element => {
     const { settingsStore } = useContext(rootStore);
     const browserTarget = getCurrentBrowserTarget();
 

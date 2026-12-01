@@ -4,7 +4,7 @@
 
 import { Button } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 
 import { IconPause } from '../../../common/components/icons';
 import { PRODUCT_NAME } from '../../../common/constants';

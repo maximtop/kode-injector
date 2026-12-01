@@ -4,7 +4,7 @@
 
 import { Button } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 
 import { log } from '../../../common/log';
 import { translator } from '../../../common/translator';
@@ -15,7 +15,7 @@ import { rootStore } from '../../stores/RootStore';
  *
  * @returns CTA element or null.
  */
-export const EmptyCta = observer((): React.JSX.Element | null => {
+export const EmptyCta = observer((): JSX.Element | null => {
     const { settingsStore } = useContext(rootStore);
 
     if (settingsStore.matchingInjections.length > 0) {

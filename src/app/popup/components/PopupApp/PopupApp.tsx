@@ -3,7 +3,7 @@
  */
 
 import { observer } from 'mobx-react';
-import React, { useContext, useEffect, useLayoutEffect } from 'react';
+import { useContext, useEffect, useLayoutEffect } from 'react';
 
 import { browserLanguageChannel } from '../../../common/browser-language-channel';
 import { AppProviders } from '../../../common/components/AppProviders';

@@ -8,7 +8,7 @@ import {
     useMantineColorScheme,
 } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, { useContext, useMemo } from 'react';
+import { useContext, useMemo, type JSX } from 'react';
 
 import { getBrowserCapabilities } from '../../../common/browser-capabilities';
 import { COLOR_SCHEMES } from '../../../common/color-scheme';
@@ -102,7 +102,7 @@ export const SettingsView = observer(({
     onCheckAgain,
     onOpenExtensionSettings,
     onOpenDemo,
-}: SettingsViewProps): React.JSX.Element => {
+}: SettingsViewProps): JSX.Element => {
     const { injectionsStore, translationStore } = useContext(rootStore);
     const browserCapabilities = getBrowserCapabilities(browserTarget);
     const { colorScheme, setColorScheme } = useMantineColorScheme();

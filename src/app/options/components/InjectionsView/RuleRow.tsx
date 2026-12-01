@@ -10,7 +10,7 @@ import {
     Tooltip,
 } from '@mantine/core';
 import classNames from 'classnames';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef, type JSX } from 'react';
 
 import { IconDots } from '../../../common/components/icons';
 import {
@@ -129,7 +129,7 @@ export const RuleRow = ({
     onCancelDelete,
     onConfirmDelete,
     onOpenFile,
-}: RuleRowProps): React.JSX.Element => {
+}: RuleRowProps): JSX.Element => {
     const cancelRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLButtonElement>(null);
 

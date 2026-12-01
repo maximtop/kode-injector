@@ -8,7 +8,6 @@ import {
     type MantineColorScheme,
 } from '@mantine/core';
 import classNames from 'classnames';
-import React from 'react';
 
 import { COLOR_SCHEMES } from '../../../common/color-scheme';
 import {
@@ -24,6 +23,7 @@ import { translator } from '../../../common/translator';
 import { getAccessPillState } from './access-pill-state';
 
 import type { LocalSourceAccessState } from '../../../common/contracts';
+import type { JSX } from 'react';
 
 /**
  * Topbar props.
@@ -70,7 +70,7 @@ const SCHEME_LABEL_KEYS: Record<string, string> = {
 export const Topbar = ({
     localSourceAccess,
     onOpenSettingsTab,
-}: TopbarProps): React.JSX.Element => {
+}: TopbarProps): JSX.Element => {
     const { colorScheme, setColorScheme } = useMantineColorScheme();
     const pill = getAccessPillState(localSourceAccess);
 
@@ -85,7 +85,7 @@ export const Topbar = ({
 
     const schemeLabel = translator.getMessage(SCHEME_LABEL_KEYS[colorScheme] ?? 'theme_system');
     const themeTitle = `${translator.getMessage('theme_toggle_title')} — ${schemeLabel}`;
-    const themeIcons: Record<string, React.JSX.Element> = {
+    const themeIcons: Record<string, JSX.Element> = {
         auto: <IconContrast size={17} />,
         light: <IconSun size={17} />,
         dark: <IconMoon size={17} />,

@@ -4,7 +4,7 @@
 
 import { Button } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 
 import {
     DEMO_RUN_TEST_ID,
@@ -32,7 +32,7 @@ enum DemoStatusKind {
  *
  * @returns Demo card element.
  */
-export const DemoCard = observer((): React.JSX.Element => {
+export const DemoCard = observer((): JSX.Element => {
     const { injectionsStore, demoStore } = useContext(rootStore);
     const { appEnabled } = injectionsStore;
     const siteParams = { site: DEMO_TARGET_HOSTNAME };

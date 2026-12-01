@@ -4,7 +4,7 @@
 
 import { Button, TextInput } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, { useContext, useState } from 'react';
+import { useContext, useState, type JSX } from 'react';
 
 import { IconPause, IconPlus, IconSearch } from '../../../common/components/icons';
 import { LocalSourceAccessMethod } from '../../../common/contracts';
@@ -76,7 +76,7 @@ export const InjectionsView = observer(({
     onCreate,
     onEdit,
     onOpenSettingsTab,
-}: InjectionsViewProps): React.JSX.Element => {
+}: InjectionsViewProps): JSX.Element => {
     const { injectionsStore } = useContext(rootStore);
     const [filter, setFilter] = useState('');
     const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);

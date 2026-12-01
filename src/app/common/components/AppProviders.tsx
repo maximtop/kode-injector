@@ -7,7 +7,7 @@ import {
     MantineProvider,
     useDirection,
 } from '@mantine/core';
-import React, { useEffect } from 'react';
+import { useEffect, type JSX, type ReactNode } from 'react';
 
 import { colorSchemeManager } from '../color-scheme';
 import { theme } from '../theme';
@@ -59,7 +59,7 @@ interface AppProvidersProps {
     /**
      * Application subtree.
      */
-    children: React.ReactNode;
+    children: ReactNode;
 }
 
 /**
@@ -71,7 +71,7 @@ interface AppProvidersProps {
  *
  * @returns Provider-wrapped subtree.
  */
-export const AppProviders = ({ direction, children }: AppProvidersProps): React.JSX.Element => {
+export const AppProviders = ({ direction, children }: AppProvidersProps): JSX.Element => {
     return (
         <DirectionProvider initialDirection={direction} detectDirection={false}>
             <MantineProvider

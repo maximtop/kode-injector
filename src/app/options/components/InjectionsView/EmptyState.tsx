@@ -3,9 +3,10 @@
  */
 
 import { Button } from '@mantine/core';
-import React from 'react';
 
 import { translator } from '../../../common/translator';
+
+import type { JSX } from 'react';
 
 /**
  * EmptyState props.
@@ -25,7 +26,7 @@ interface EmptyStateProps {
  *
  * @returns Empty state element.
  */
-export const EmptyState = ({ onCreate }: EmptyStateProps): React.JSX.Element => {
+export const EmptyState = ({ onCreate }: EmptyStateProps): JSX.Element => {
     const steps = [
         {
             title: translator.getMessage('empty_step_site_title'),
