@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Konten demo bawaan tidak dapat dimuat. Instal ulang Kode Injector dan coba lagi." },
     "demo_error_open_failed": { "message": "Safari tidak dapat membuka %site%. Jalankan demo lagi." },
     "settings_demo_title": { "message": "Demo bawaan" },
-    "settings_demo_link": { "message": "Coba demo bawaan di halaman Aturan" }
+    "settings_demo_link": { "message": "Coba demo bawaan di halaman Aturan" },
+    "tab_about": { "message": "Tentang" },
+    "about_version": { "message": "Versi %version%" },
+    "about_whats_new": { "message": "Yang baru" },
+    "about_report_issue": { "message": "Laporkan masalah" },
+    "about_privacy_policy": { "message": "Kebijakan privasi" },
+    "about_license": { "message": "Lisensi" }
 }

@@ -5,7 +5,7 @@
 import React from 'react';
 import browser from 'webextension-polyfill';
 
-import { PROJECT_REPOSITORY_URL } from '../../../common/constants';
+import { PRODUCT_NAME, PROJECT_REPOSITORY_URL } from '../../../common/constants';
 import { translator } from '../../../common/translator';
 
 /**
@@ -19,7 +19,7 @@ export const Footer = (): React.JSX.Element => {
     return (
         <footer className="page-foot">
             <span>
-                {`Kode Injector v${version}`}
+                {`${PRODUCT_NAME} v${version}`}
             </span>
             <a
                 href={PROJECT_REPOSITORY_URL}

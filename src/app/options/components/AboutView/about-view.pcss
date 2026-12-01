@@ -1,0 +1,82 @@
+/*
+ * About tab: identity block, project links, and copyright line.
+ */
+
+.about-view {
+    max-width: 640px;
+}
+
+.about-identity {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+/* The icon carries its own border and rounding. */
+.about-icon {
+    width: 56px;
+    height: 56px;
+    flex: none;
+}
+
+.about-name {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.about-version {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 2px 0 8px;
+}
+
+.about-description {
+    margin: 0;
+}
+
+.about-links {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+
+    & li + li {
+        border-top: 1px solid var(--border);
+    }
+
+    & a {
+        display: block;
+        padding: 11px 16px;
+        color: var(--fg);
+        text-decoration: none;
+        transition: background 0.13s ease;
+    }
+
+    & a:hover,
+    & a:focus-visible {
+        background: var(--accent-soft);
+    }
+
+    & a::after {
+        content: "↗";
+        float: inline-end;
+        color: var(--muted);
+    }
+}
+
+/* Point the external-link arrow toward the reading direction. */
+[dir="rtl"] .about-links a::after {
+    transform: scaleX(-1);
+}
+
+.about-copyright {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin: 0;
+}

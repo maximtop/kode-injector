@@ -27,11 +27,22 @@ export const MESSAGE_TYPES = {
     GET_DEMO_LAUNCH_STATE: 'get.demo.launch.state',
 } as const;
 
+/**
+ * Product name shown in the UI. Never translated.
+ */
+export const PRODUCT_NAME = 'Kode Injector';
+
 export const PROJECT_REPOSITORY_URL = 'https://github.com/maximtop/kode-injector';
 
 export const PROJECT_NEW_ISSUE_URL = `${PROJECT_REPOSITORY_URL}/issues/new`;
 
-export const NATIVE_HOST_RELEASES_URL = `${PROJECT_REPOSITORY_URL}/releases`;
+export const PROJECT_RELEASES_URL = `${PROJECT_REPOSITORY_URL}/releases`;
+
+export const PROJECT_PRIVACY_POLICY_URL = `${PROJECT_REPOSITORY_URL}/blob/master/PRIVACY.md`;
+
+export const PROJECT_LICENSE_URL = `${PROJECT_REPOSITORY_URL}/blob/master/LICENSE`;
+
+export const NATIVE_HOST_RELEASES_URL = PROJECT_RELEASES_URL;
 
 export const NATIVE_HOST_ALL_DOWNLOADS_URL = NATIVE_HOST_RELEASES_URL;
 
@@ -83,6 +94,7 @@ export const OPTIONS_QUERY_PARAMS = {
 export const OPTIONS_TABS = {
     INJECTIONS: 'injections',
     SETTINGS: 'settings',
+    ABOUT: 'about',
 } as const;
 
 /**

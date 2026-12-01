@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Obsah vstavanej ukážky sa nepodarilo načítať. Preinštalujte Kode Injector a skúste to znova." },
     "demo_error_open_failed": { "message": "Safari nemohlo otvoriť %site%. Spustite ukážku znova." },
     "settings_demo_title": { "message": "Vstavaná ukážka" },
-    "settings_demo_link": { "message": "Vyskúšať vstavanú ukážku na stránke Pravidlá" }
+    "settings_demo_link": { "message": "Vyskúšať vstavanú ukážku na stránke Pravidlá" },
+    "tab_about": { "message": "O rozšírení" },
+    "about_version": { "message": "Verzia %version%" },
+    "about_whats_new": { "message": "Čo je nové" },
+    "about_report_issue": { "message": "Nahlásiť problém" },
+    "about_privacy_policy": { "message": "Zásady ochrany osobných údajov" },
+    "about_license": { "message": "Licencia" }
 }

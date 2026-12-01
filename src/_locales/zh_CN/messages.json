@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "无法加载内置演示内容。请重新安装 Kode Injector 后重试。" },
     "demo_error_open_failed": { "message": "Safari 无法打开 %site%。请再次运行演示。" },
     "settings_demo_title": { "message": "内置演示" },
-    "settings_demo_link": { "message": "在“规则”页面试用内置演示" }
+    "settings_demo_link": { "message": "在“规则”页面试用内置演示" },
+    "tab_about": { "message": "关于" },
+    "about_version": { "message": "版本 %version%" },
+    "about_whats_new": { "message": "新功能" },
+    "about_report_issue": { "message": "报告问题" },
+    "about_privacy_policy": { "message": "隐私政策" },
+    "about_license": { "message": "许可证" }
 }

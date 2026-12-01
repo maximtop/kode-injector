@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Sadržaj ugrađenog demoa nije se mogao učitati. Ponovno instalirajte Kode Injector i pokušajte ponovno." },
     "demo_error_open_failed": { "message": "Safari nije mogao otvoriti %site%. Ponovno pokrenite demo." },
     "settings_demo_title": { "message": "Ugrađeni demo" },
-    "settings_demo_link": { "message": "Isprobajte ugrađeni demo na stranici Pravila" }
+    "settings_demo_link": { "message": "Isprobajte ugrađeni demo na stranici Pravila" },
+    "tab_about": { "message": "O proširenju" },
+    "about_version": { "message": "Verzija %version%" },
+    "about_whats_new": { "message": "Što je novo" },
+    "about_report_issue": { "message": "Prijavi problem" },
+    "about_privacy_policy": { "message": "Pravila o privatnosti" },
+    "about_license": { "message": "Licenca" }
 }

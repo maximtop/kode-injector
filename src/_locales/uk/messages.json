@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Не вдалося завантажити вміст вбудованого демо. Перевстановіть Kode Injector і спробуйте знову." },
     "demo_error_open_failed": { "message": "Safari не зміг відкрити %site%. Запустіть демо знову." },
     "settings_demo_title": { "message": "Вбудоване демо" },
-    "settings_demo_link": { "message": "Спробувати вбудоване демо на сторінці «Правила»" }
+    "settings_demo_link": { "message": "Спробувати вбудоване демо на сторінці «Правила»" },
+    "tab_about": { "message": "Про розширення" },
+    "about_version": { "message": "Версія %version%" },
+    "about_whats_new": { "message": "Що нового" },
+    "about_report_issue": { "message": "Повідомити про проблему" },
+    "about_privacy_policy": { "message": "Політика конфіденційності" },
+    "about_license": { "message": "Ліцензія" }
 }

@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "ไม่สามารถโหลดเนื้อหาเดโมในตัวได้ โปรดติดตั้ง Kode Injector ใหม่แล้วลองอีกครั้ง" },
     "demo_error_open_failed": { "message": "Safari ไม่สามารถเปิด %site% ได้ โปรดรันเดโมอีกครั้ง" },
     "settings_demo_title": { "message": "เดโมในตัว" },
-    "settings_demo_link": { "message": "ลองเดโมในตัวได้ที่หน้ากฎ" }
+    "settings_demo_link": { "message": "ลองเดโมในตัวได้ที่หน้ากฎ" },
+    "tab_about": { "message": "เกี่ยวกับ" },
+    "about_version": { "message": "เวอร์ชัน %version%" },
+    "about_whats_new": { "message": "มีอะไรใหม่" },
+    "about_report_issue": { "message": "รายงานปัญหา" },
+    "about_privacy_policy": { "message": "นโยบายความเป็นส่วนตัว" },
+    "about_license": { "message": "สัญญาอนุญาต" }
 }

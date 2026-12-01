@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Δεν ήταν δυνατή η φόρτωση του περιεχομένου της ενσωματωμένης επίδειξης. Επανεγκαταστήστε το Kode Injector και δοκιμάστε ξανά." },
     "demo_error_open_failed": { "message": "Το Safari δεν μπόρεσε να ανοίξει το %site%. Εκτελέστε ξανά την επίδειξη." },
     "settings_demo_title": { "message": "Ενσωματωμένη επίδειξη" },
-    "settings_demo_link": { "message": "Δοκιμάστε την ενσωματωμένη επίδειξη στη σελίδα Κανόνες" }
+    "settings_demo_link": { "message": "Δοκιμάστε την ενσωματωμένη επίδειξη στη σελίδα Κανόνες" },
+    "tab_about": { "message": "Σχετικά" },
+    "about_version": { "message": "Έκδοση %version%" },
+    "about_whats_new": { "message": "Τι νέο υπάρχει" },
+    "about_report_issue": { "message": "Αναφορά προβλήματος" },
+    "about_privacy_policy": { "message": "Πολιτική απορρήτου" },
+    "about_license": { "message": "Άδεια χρήσης" }
 }

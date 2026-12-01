@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Không thể tải nội dung demo tích hợp sẵn. Hãy cài đặt lại Kode Injector và thử lại." },
     "demo_error_open_failed": { "message": "Safari không thể mở %site%. Hãy chạy lại demo." },
     "settings_demo_title": { "message": "Demo tích hợp sẵn" },
-    "settings_demo_link": { "message": "Dùng thử demo tích hợp sẵn trên trang Quy tắc" }
+    "settings_demo_link": { "message": "Dùng thử demo tích hợp sẵn trên trang Quy tắc" },
+    "tab_about": { "message": "Giới thiệu" },
+    "about_version": { "message": "Phiên bản %version%" },
+    "about_whats_new": { "message": "Có gì mới" },
+    "about_report_issue": { "message": "Báo cáo sự cố" },
+    "about_privacy_policy": { "message": "Chính sách quyền riêng tư" },
+    "about_license": { "message": "Giấy phép" }
 }

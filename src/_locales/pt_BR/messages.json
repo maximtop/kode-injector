@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Não foi possível carregar o conteúdo da demonstração integrada. Reinstale o Kode Injector e tente novamente." },
     "demo_error_open_failed": { "message": "O Safari não conseguiu abrir %site%. Execute a demonstração novamente." },
     "settings_demo_title": { "message": "Demonstração integrada" },
-    "settings_demo_link": { "message": "Experimentar a demonstração integrada na página Regras" }
+    "settings_demo_link": { "message": "Experimentar a demonstração integrada na página Regras" },
+    "tab_about": { "message": "Sobre" },
+    "about_version": { "message": "Versão %version%" },
+    "about_whats_new": { "message": "Novidades" },
+    "about_report_issue": { "message": "Relatar um problema" },
+    "about_privacy_policy": { "message": "Política de privacidade" },
+    "about_license": { "message": "Licença" }
 }

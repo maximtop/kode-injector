@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "محتوای نمایش آزمایشی داخلی بارگذاری نشد. Kode Injector را دوباره نصب کنید و دوباره تلاش کنید." },
     "demo_error_open_failed": { "message": "Safari نتوانست %site% را باز کند. نمایش آزمایشی را دوباره اجرا کنید." },
     "settings_demo_title": { "message": "نمایش آزمایشی داخلی" },
-    "settings_demo_link": { "message": "نمایش آزمایشی داخلی را در صفحهٔ قوانین امتحان کنید" }
+    "settings_demo_link": { "message": "نمایش آزمایشی داخلی را در صفحهٔ قوانین امتحان کنید" },
+    "tab_about": { "message": "درباره" },
+    "about_version": { "message": "نسخه %version%" },
+    "about_whats_new": { "message": "تازه‌ها" },
+    "about_report_issue": { "message": "گزارش مشکل" },
+    "about_privacy_policy": { "message": "سیاست حفظ حریم خصوصی" },
+    "about_license": { "message": "مجوز" }
 }

@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "Yerleşik demo içeriği yüklenemedi. Kode Injector'ı yeniden yükleyin ve tekrar deneyin." },
     "demo_error_open_failed": { "message": "Safari %site% adresini açamadı. Demoyu yeniden çalıştırın." },
     "settings_demo_title": { "message": "Yerleşik demo" },
-    "settings_demo_link": { "message": "Kurallar sayfasında yerleşik demoyu deneyin" }
+    "settings_demo_link": { "message": "Kurallar sayfasında yerleşik demoyu deneyin" },
+    "tab_about": { "message": "Hakkında" },
+    "about_version": { "message": "Sürüm %version%" },
+    "about_whats_new": { "message": "Yenilikler" },
+    "about_report_issue": { "message": "Sorun bildir" },
+    "about_privacy_policy": { "message": "Gizlilik politikası" },
+    "about_license": { "message": "Lisans" }
 }

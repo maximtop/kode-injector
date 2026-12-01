@@ -147,5 +147,11 @@
     "demo_error_sources": { "message": "내장 데모 콘텐츠를 불러올 수 없습니다. Kode Injector를 다시 설치한 후 다시 시도하세요." },
     "demo_error_open_failed": { "message": "Safari에서 %site%을(를) 열 수 없습니다. 데모를 다시 실행하세요." },
     "settings_demo_title": { "message": "내장 데모" },
-    "settings_demo_link": { "message": "규칙 페이지에서 내장 데모 사용해 보기" }
+    "settings_demo_link": { "message": "규칙 페이지에서 내장 데모 사용해 보기" },
+    "tab_about": { "message": "정보" },
+    "about_version": { "message": "버전 %version%" },
+    "about_whats_new": { "message": "새로운 기능" },
+    "about_report_issue": { "message": "문제 신고" },
+    "about_privacy_policy": { "message": "개인정보 처리방침" },
+    "about_license": { "message": "라이선스" }
 }
