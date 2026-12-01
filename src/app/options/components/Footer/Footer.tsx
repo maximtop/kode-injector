@@ -2,18 +2,19 @@
  * @file
  */
 
-import React from 'react';
 import browser from 'webextension-polyfill';
 
 import { PRODUCT_NAME, PROJECT_REPOSITORY_URL } from '../../../common/constants';
 import { translator } from '../../../common/translator';
+
+import type { JSX } from 'react';
 
 /**
  * Renders the options page footer.
  *
  * @returns Options page footer element.
  */
-export const Footer = (): React.JSX.Element => {
+export const Footer = (): JSX.Element => {
     const { version } = browser.runtime.getManifest();
 
     return (

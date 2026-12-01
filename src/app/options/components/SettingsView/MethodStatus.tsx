@@ -4,7 +4,6 @@
 
 import { Button } from '@mantine/core';
 import classNames from 'classnames';
-import React from 'react';
 
 import { BrowserTarget } from '../../../common/browser-target';
 import {
@@ -14,6 +13,8 @@ import {
 import { NativeHostStatus } from '../../../common/native-host-protocol';
 import { StatusTone } from '../../../common/status-tone';
 import { translator } from '../../../common/translator';
+
+import type { JSX } from 'react';
 
 /**
  * Screenshots explaining the browser file-URL toggle per browser.
@@ -130,7 +131,7 @@ export const MethodStatus = ({
     onCheckAgain,
     onOpenExtensionSettings,
     onRequestPermission,
-}: MethodStatusProps): React.JSX.Element => {
+}: MethodStatusProps): JSX.Element => {
     const presentation = getStatusPresentation(state);
     const isBrowserBlocked = state.kind === LocalSourceAccessMethod.Browser && !state.allowed;
     const needsPermission = state.kind === LocalSourceAccessMethod.NativeHost

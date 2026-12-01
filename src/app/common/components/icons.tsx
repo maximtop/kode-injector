@@ -2,7 +2,7 @@
  * @file Inline SVG icons ported from the design prototype.
  */
 
-import React from 'react';
+import type { JSX, ReactNode } from 'react';
 
 /**
  * Props shared by all inline icons.
@@ -21,7 +21,7 @@ interface IconFrameProps extends IconProps {
     /**
      * SVG path contents.
      */
-    children: React.ReactNode;
+    children: ReactNode;
 }
 
 /**
@@ -33,7 +33,7 @@ interface IconFrameProps extends IconProps {
  *
  * @returns Decorative SVG element.
  */
-const IconFrame = ({ size, children }: IconFrameProps): React.JSX.Element => {
+const IconFrame = ({ size, children }: IconFrameProps): JSX.Element => {
     return (
         <svg
             viewBox="0 0 24 24"
@@ -60,7 +60,7 @@ const IconFrame = ({ size, children }: IconFrameProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconPause = ({ size }: IconProps): React.JSX.Element => {
+export const IconPause = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <path d="M9 5v14M15 5v14" />
@@ -76,7 +76,7 @@ export const IconPause = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconMoon = ({ size }: IconProps): React.JSX.Element => {
+export const IconMoon = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z" />
@@ -92,7 +92,7 @@ export const IconMoon = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconSun = ({ size }: IconProps): React.JSX.Element => {
+export const IconSun = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <circle cx={12} cy={12} r={4} />
@@ -114,7 +114,7 @@ export const IconSun = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconContrast = ({ size }: IconProps): React.JSX.Element => {
+export const IconContrast = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <circle cx={12} cy={12} r={9} />
@@ -131,7 +131,7 @@ export const IconContrast = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconGitHub = ({ size }: IconProps): React.JSX.Element => {
+export const IconGitHub = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <path
@@ -154,7 +154,7 @@ export const IconGitHub = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconSearch = ({ size }: IconProps): React.JSX.Element => {
+export const IconSearch = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <circle cx={11} cy={11} r={7} />
@@ -171,7 +171,7 @@ export const IconSearch = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconPlus = ({ size }: IconProps): React.JSX.Element => {
+export const IconPlus = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <path d="M12 5v14M5 12h14" />
@@ -187,7 +187,7 @@ export const IconPlus = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconDots = ({ size }: IconProps): React.JSX.Element => {
+export const IconDots = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <circle cx={12} cy={5} r={1.6} fill="currentColor" stroke="none" />
@@ -205,7 +205,7 @@ export const IconDots = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconClose = ({ size }: IconProps): React.JSX.Element => {
+export const IconClose = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <path d="M6 6l12 12M18 6 6 18" />
@@ -221,7 +221,7 @@ export const IconClose = ({ size }: IconProps): React.JSX.Element => {
  *
  * @returns Decorative SVG element.
  */
-export const IconGear = ({ size }: IconProps): React.JSX.Element => {
+export const IconGear = ({ size }: IconProps): JSX.Element => {
     return (
         <IconFrame size={size}>
             <circle cx={12} cy={12} r={3} />

@@ -4,7 +4,7 @@
 
 import { Tabs } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, {
+import {
     useContext,
     useEffect,
     useLayoutEffect,

@@ -3,12 +3,13 @@
  */
 
 import classNames from 'classnames';
-import React from 'react';
 
 import { getBrowserCapabilities } from '../../../common/browser-capabilities';
 import { BrowserTarget } from '../../../common/browser-target';
 import { LocalSourceAccessMethod } from '../../../common/contracts';
 import { translator } from '../../../common/translator';
+
+import type { JSX } from 'react';
 
 /**
  * AccessMethodCards props.
@@ -56,7 +57,7 @@ export const AccessMethodCards = ({
     method,
     disabled,
     onChange,
-}: AccessMethodCardsProps): React.JSX.Element => {
+}: AccessMethodCardsProps): JSX.Element => {
     if (getBrowserCapabilities(browserTarget).localSourceAccessMethodIsFixed) {
         return (
             <div className="firefox-method-note">

@@ -4,7 +4,7 @@
 
 import { Button } from '@mantine/core';
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 
 import { getCurrentBrowserTarget } from '../../../common/browser-target';
 import { OPTIONS_TABS } from '../../../common/constants';
@@ -20,7 +20,7 @@ import { getAccessBlockState } from './access-block-state';
  *
  * @returns Notice element or null.
  */
-export const AccessBlock = observer((): React.JSX.Element | null => {
+export const AccessBlock = observer((): JSX.Element | null => {
     const { settingsStore } = useContext(rootStore);
     const browserTarget = getCurrentBrowserTarget();
     const blockState = getAccessBlockState(settingsStore.localSourceAccess, browserTarget);

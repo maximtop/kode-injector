@@ -158,7 +158,7 @@ export const createRspackConfig = (
                                 decoratorMetadata: false,
                                 useDefineForClassFields: true,
                                 react: {
-                                    runtime: 'classic',
+                                    runtime: 'automatic',
                                     development: isDev,
                                     refresh: false,
                                 },

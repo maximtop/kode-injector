@@ -3,7 +3,7 @@
  */
 
 import { Button, Modal, TextInput } from '@mantine/core';
-import React, { useState } from 'react';
+import { useState, type FormEvent, type JSX } from 'react';
 
 import { InjectionField } from '../../../common/constants';
 import {
@@ -107,7 +107,7 @@ export const RuleEditorModal = ({
     onClose,
     onSave,
     saveError = null,
-}: RuleEditorModalProps): React.JSX.Element => {
+}: RuleEditorModalProps): JSX.Element => {
     const [form, setForm] = useState<NewInjectionData>(EMPTY_FORM);
     const [errors, setErrors] = useState<InjectionInputErrors>({});
     const [saving, setSaving] = useState(false);
@@ -143,7 +143,7 @@ export const RuleEditorModal = ({
      *
      * @param event Form submission event to consume.
      */
-    const handleSubmit = async (event: React.FormEvent): Promise<void> => {
+    const handleSubmit = async (event: FormEvent): Promise<void> => {
         event.preventDefault();
 
         const normalizedSite = urlUtils.normalizeRuleSite(form.site);

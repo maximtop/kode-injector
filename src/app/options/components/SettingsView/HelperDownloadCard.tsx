@@ -3,7 +3,6 @@
  */
 
 import { Button } from '@mantine/core';
-import React from 'react';
 
 import {
     NativeHostDownloadKind,
@@ -11,6 +10,8 @@ import {
     type NativeHostDownload,
 } from '../../../common/native-host-download';
 import { translator } from '../../../common/translator';
+
+import type { JSX } from 'react';
 
 /**
  * Maps helper package targets to their translated labels.
@@ -79,7 +80,7 @@ export const HelperDownloadCard = ({
     disabled,
     onDownload,
     onViewAllDownloads,
-}: HelperDownloadCardProps): React.JSX.Element => {
+}: HelperDownloadCardProps): JSX.Element => {
     const isDirect = download.kind === NativeHostDownloadKind.Direct && download.target;
     const title = isDirect && download.target
         ? getTargetMessage(download.target)

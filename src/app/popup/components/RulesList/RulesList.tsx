@@ -5,7 +5,7 @@
 import { Switch } from '@mantine/core';
 import classNames from 'classnames';
 import { observer } from 'mobx-react';
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 
 import { FILE_KIND_LABELS } from '../../../common/injection-files';
 import { log } from '../../../common/log';
@@ -21,7 +21,7 @@ import { getRuleFileEntries } from './rule-file-entries';
  *
  * @returns Files list element or null.
  */
-export const RulesList = observer((): React.JSX.Element | null => {
+export const RulesList = observer((): JSX.Element | null => {
     const { settingsStore } = useContext(rootStore);
     const entries = getRuleFileEntries(settingsStore.matchingInjections);
 
