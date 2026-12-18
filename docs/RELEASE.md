@@ -274,7 +274,9 @@ command otherwise stores an empty secret without any error.
 ## Local store commands
 
 The deploy workflows are the normal path. For a local fallback, install Go and
-`go-webext` (`go install github.com/adguardteam/go-webext@v0.4.2`), copy
+`go-webext` at the version that `GO_WEBEXT_VERSION` pins in
+`deploy-chrome-store.yml` and `deploy-firefox-amo.yml`
+(`go install github.com/adguardteam/go-webext@v0.4.2`), copy
 `1password.env.example` to `.env.1password` (gitignored) with the vault name
 filled in, and resolve the credentials for one command with `op run`:
 
@@ -283,8 +285,12 @@ filled in, and resolve the credentials for one command with `op run`:
 | `op run --env-file=.env.1password -- make chrome_status` | Print the published and submitted state of the Chrome item. |
 | `op run --env-file=.env.1password -- make chrome_update` | Build the Chrome release archive and upload it as the store draft. |
 | `op run --env-file=.env.1password -- make chrome_publish` | Submit the Chrome draft for review with deferred publishing. |
-| `op run --env-file=.env.1password -- go-webext status edge -a "$EDGE_PRODUCT_ID"` | Print the Edge product state. |
 | `op run --env-file=.env.1password -- go-webext status firefox` | Print the AMO listing state (limited by the `categories` parsing issue above). |
+
+`go-webext status` supports only Chrome and Firefox, so there is no local Edge
+status command: check the submission state in Partner Center. The Edge workflow
+pins its own newer `go-webext` for the package-processing wait described above;
+the local commands do not need it.
 
 Without 1Password, a `.env` filled in from `.env.example` works the same way;
 `go-webext` reads it itself. Never commit either file.
