@@ -106,14 +106,42 @@ jobs:
         if: inputs.mode == 'prepare'
         env:
           GH_TOKEN: ${{ github.token }}
+          # JSON of the PR the action created or updated; empty when the
+          # existing release PR was already up to date.
+          ACTION_PR: ${{ steps.release.outputs.pr }}
         run: |
           set -euo pipefail
-          PRS="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
-            --base master --label "autorelease: pending" --limit 100 \
-            --json number,headRefName,url \
-            --jq 'map(select(.headRefName | startswith("release-please--branches--master")))')"
-          test "$(jq length <<< "$PRS")" = 1
-          echo "pr-url=$(jq -er '.[0].url' <<< "$PRS")" >> "$GITHUB_OUTPUT"
+          EXPECTED_NUMBER=""
+          if [[ -n "$ACTION_PR" ]]; then
+            EXPECTED_NUMBER="$(jq -er '.number' <<< "$ACTION_PR")"
+          fi
+
+          # The REST pulls list is read directly, unlike label search, which
+          # can lag behind a PR that was created a moment ago. Filter by the
+          # same conditions release.yml requires before it releases a merge.
+          for ATTEMPT in 1 2 3 4 5 6; do
+            PRS="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=master&per_page=100" \
+              | jq --arg repo "$GITHUB_REPOSITORY" 'map(select(
+                  .head.repo.full_name == $repo
+                  and (.head.ref | startswith("release-please--branches--master"))
+                  and any(.labels[]; .name == "autorelease: pending"))
+                | {number, url: .html_url})')"
+            COUNT="$(jq length <<< "$PRS")"
+            if [[ "$COUNT" == 1 ]] && { [[ -z "$EXPECTED_NUMBER" ]] \
+              || [[ "$(jq -r '.[0].number' <<< "$PRS")" == "$EXPECTED_NUMBER" ]]; }; then
+              echo "pr-url=$(jq -er '.[0].url' <<< "$PRS")" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if (( COUNT > 1 )); then
+              echo "Expected one open release PR, found $COUNT:" >&2
+              jq -r '.[].url' <<< "$PRS" >&2
+              exit 1
+            fi
+            echo "Release PR not listed yet (attempt $ATTEMPT), retrying" >&2
+            sleep 5
+          done
+          echo "No open release PR${EXPECTED_NUMBER:+ #$EXPECTED_NUMBER} found" >&2
+          exit 1
 
       - name: Write summary
         if: success()
