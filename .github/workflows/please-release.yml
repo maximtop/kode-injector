@@ -117,10 +117,14 @@ jobs:
           fi
 
           # The REST pulls list is read directly, unlike label search, which
-          # can lag behind a PR that was created a moment ago.
+          # can lag behind a PR that was created a moment ago. Filter by the
+          # same conditions release.yml requires before it releases a merge.
           for ATTEMPT in 1 2 3 4 5 6; do
             PRS="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=master&per_page=100" \
-              --jq 'map(select(.head.ref | startswith("release-please--branches--master"))
+              | jq --arg repo "$GITHUB_REPOSITORY" 'map(select(
+                  .head.repo.full_name == $repo
+                  and (.head.ref | startswith("release-please--branches--master"))
+                  and any(.labels[]; .name == "autorelease: pending"))
                 | {number, url: .html_url})')"
             COUNT="$(jq length <<< "$PRS")"
             if [[ "$COUNT" == 1 ]] && { [[ -z "$EXPECTED_NUMBER" ]] \
