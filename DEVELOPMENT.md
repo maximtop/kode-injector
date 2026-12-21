@@ -475,11 +475,14 @@ arguments.
 
 ### GitHub Actions validation
 
-The `CI` workflow runs for pushes to `master` and pull requests. It runs
-`pnpm check` with Node.js 24 and pnpm 11, runs the headless core injection E2E,
-builds every browser release archive, runs the Go 1.26 native-host suite with
-the race detector, validates the macOS helper packages, and builds and
-validates the Safari app. CI has read-only repository permissions and never
+The `CI` workflow runs for pushes to `master`, pull requests, and manual
+dispatch. It always runs `pnpm check` with Node.js 24 and pnpm 11, runs the
+headless core injection E2E, and builds every browser release archive. On
+pushes to `master` and pull requests, the platform jobs — the Go 1.26
+native-host suite with the race detector, macOS helper package validation, and
+Safari app build and archive validation — are path-filtered and run only when
+relevant files change. All platform jobs run unconditionally on `Release` and
+manual `CI` dispatch. CI has read-only repository permissions and never
 publishes a release.
 
 After a release PR merge or on a `vX.Y.Z` tag, the `Release` workflow reuses CI to build

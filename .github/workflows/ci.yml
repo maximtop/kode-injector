@@ -120,7 +120,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.sha }}
       - name: Detect platform changes
         id: filter
         env:
@@ -133,6 +133,7 @@ jobs:
           if [[ "$WORKFLOW_NAME" != "CI" || "$EVENT_NAME" == "workflow_dispatch" || -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
             echo "native=true" >> "$GITHUB_OUTPUT"
             echo "safari=true" >> "$GITHUB_OUTPUT"
+            echo "native=true safari=true (unconditional: workflow=$WORKFLOW_NAME event=$EVENT_NAME base=${BASE_SHA:-none})"
             exit 0
           fi
 
@@ -145,47 +146,62 @@ jobs:
           check_paths() {
             local output_name="$1"
             shift
+            for pathspec in "$@"; do
+              [[ -e "$pathspec" ]] || { echo "Missing CI filter path: $pathspec" >&2; exit 1; }
+            done
             set +e
             git diff --quiet "$DIFF_RANGE" -- "$@"
             local diff_status=$?
             set -e
             case "$diff_status" in
-              0) echo "$output_name=false" >> "$GITHUB_OUTPUT" ;;
-              1) echo "$output_name=true" >> "$GITHUB_OUTPUT" ;;
-              *) exit "$diff_status" ;;
+              0)
+                echo "$output_name=false" >> "$GITHUB_OUTPUT"
+                echo "$output_name=false"
+                ;;
+              1)
+                echo "$output_name=true" >> "$GITHUB_OUTPUT"
+                echo "$output_name=true (matched):"
+                git diff --name-only "$DIFF_RANGE" -- "$@" | sed 's/^/  /'
+                ;;
+              *)
+                exit "$diff_status"
+                ;;
             esac
           }
 
-          check_paths native \
-            .github/workflows/ci.yml \
-            .github/workflows/release.yml \
-            .github/actions/ \
-            native-host/ \
-            scripts/native-host/ \
-            src/app/common/native-host-artifacts.ts \
-            src/app/common/native-host-protocol.ts \
-            package.json \
-            pnpm-lock.yaml \
-            pnpm-workspace.yaml \
+          COMMON_PATHS=(
+            .github/workflows/ci.yml
+            .github/actions/
+            native-host/
+            src/app/common/native-host-artifacts.ts
+            src/app/common/native-host-protocol.ts
+            package.json
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+            tsconfig.base.json
             tsconfig.json
+          )
+
+          check_paths native \
+            "${COMMON_PATHS[@]}" \
+            .github/workflows/release.yml \
+            scripts/native-host/
 
           check_paths safari \
-            .github/workflows/ci.yml \
-            .github/workflows/release.yml \
-            .github/actions/ \
+            "${COMMON_PATHS[@]}" \
             safari/ \
             scripts/safari/ \
-            native-host/ \
             scripts/build/ \
+            scripts/constants.ts \
             rspack.config.ts \
+            src/manifest.json \
+            src/demo/ \
             src/app/common/demo-contracts.ts \
             src/app/common/safari-native-client.ts \
-            src/app/common/native-host-artifacts.ts \
-            src/app/common/native-host-protocol.ts \
-            package.json \
-            pnpm-lock.yaml \
-            pnpm-workspace.yaml \
-            tsconfig.json
+            src/app/background/safari-app-messages.ts \
+            src/app/background/demo-sources.ts \
+            src/app/options/safari-rule-authorization.ts \
+            src/app/options/components/InjectionsView/DemoCard.tsx
 
   native:
     name: Test native host
