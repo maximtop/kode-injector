@@ -256,7 +256,7 @@ test('invalid language repairs to auto', async () => {
     const storage = new FakeStorage({
         [SETTINGS.APP_ENABLED]: true,
         [SETTINGS.LOCAL_SOURCE_ACCESS_METHOD]: LocalSourceAccessMethod.Browser,
-        [SETTINGS.SELECTED_LANGUAGE]: 'zh_TW',
+        [SETTINGS.SELECTED_LANGUAGE]: 'zh_HK',
     });
     const service = new SettingsService(storage, BrowserTarget.Chrome);
 

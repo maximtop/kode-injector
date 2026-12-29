@@ -224,7 +224,7 @@ when you are ready.
 
 ### Localized interface
 
-The interface is available in 30 languages, including English and Russian.
+The interface is available in 31 languages, including English and Russian.
 The options page header has a language selector; choose **Browser language** to
 follow the browser UI automatically, or select a specific language. Changes
 apply immediately in open options pages and popups. Unsupported browser

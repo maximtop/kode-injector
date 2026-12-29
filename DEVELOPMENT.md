@@ -298,7 +298,7 @@ and target-page CSP behavior are outside this minimal scenario.
 ```
 src/
   manifest.json              # MV3 manifest (version injected at build time)
-  _locales/{...}/            # i18n message bundles (30 supported locales)
+  _locales/{...}/            # i18n message bundles (31 supported locales)
   assets/img/                # Extension icons
   app/
     background/              # Service worker
@@ -362,12 +362,12 @@ override the rules and options of the base files. Key conventions:
 
 Locale catalogs live in `src/_locales/<locale>/messages.json`. English is the
 canonical catalog: add a key there with a translator description, then add the
-same key to all 29 target catalogs. User-facing options and popup text must use
+same key to all 30 target catalogs. User-facing options and popup text must use
 `translator.getMessage()`; technical file paths, URLs, the product name, and
 copyright text stay literal where appropriate.
 
 Run `pnpm locales:validate` after changing a catalog or UI copy. It checks the
-exact 30-directory set, key parity, non-empty messages, formatter structure,
+exact 31-directory set, key parity, non-empty messages, formatter structure,
 manifest/source usage, and hardcoded component strings. The `@adguard/translate`
 validator is used for placeholder and plural compatibility. The selected
 language is persisted by the background service and synchronized to open UI

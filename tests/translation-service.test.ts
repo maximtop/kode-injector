@@ -67,12 +67,9 @@ test('uses explicit preference instead of browser locale', async () => {
     expect(service.getMessage('de', 'greeting')).toBe('Hallo');
 });
 
-test('returns English for unsupported and Traditional Chinese browser locales', async () => {
-    const unsupported = createService('xx-YY').service;
-    expect(await unsupported.loadLocaleData(LANGUAGE_AUTO)).toBe(BASE_LOCALE);
-
-    const traditional = createService('zh-Hant-TW').service;
-    expect(await traditional.loadLocaleData()).toBe(BASE_LOCALE);
+test('returns English for unsupported browser locales', async () => {
+    const { service } = createService('xx-YY');
+    expect(await service.loadLocaleData(LANGUAGE_AUTO)).toBe(BASE_LOCALE);
 });
 
 test('returns empty for missing translated keys and throws for missing English keys', async () => {
