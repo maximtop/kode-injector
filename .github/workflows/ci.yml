@@ -107,29 +107,33 @@ jobs:
           retention-days: 14
           overwrite: true
 
-  native-changes:
-    name: Detect native changes
+  changes:
+    name: Detect platform changes
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      changed: ${{ steps.filter.outputs.changed }}
+      native: ${{ steps.filter.outputs.native }}
+      safari: ${{ steps.filter.outputs.safari }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Detect native changes
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.sha }}
+      - name: Detect platform changes
         id: filter
         env:
+          WORKFLOW_NAME: ${{ github.workflow }}
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+          if [[ "$WORKFLOW_NAME" != "CI" || "$EVENT_NAME" == "workflow_dispatch" || -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            echo "native=true" >> "$GITHUB_OUTPUT"
+            echo "safari=true" >> "$GITHUB_OUTPUT"
+            echo "native=true safari=true (unconditional: workflow=$WORKFLOW_NAME event=$EVENT_NAME base=${BASE_SHA:-none})"
             exit 0
           fi
 
@@ -139,32 +143,70 @@ jobs:
             DIFF_RANGE="$BASE_SHA..$HEAD_SHA"
           fi
 
-          set +e
-          git diff --quiet "$DIFF_RANGE" -- \
-            .github/workflows/ci.yml \
-            .github/workflows/release.yml \
-            .github/actions/ \
-            native-host/ \
-            scripts/native-host/ \
-            src/app/common/native-host-artifacts.ts \
-            src/app/common/native-host-protocol.ts \
-            package.json \
-            pnpm-lock.yaml \
-            pnpm-workspace.yaml \
-            tsconfig.json
-          DIFF_STATUS=$?
-          set -e
+          check_paths() {
+            local output_name="$1"
+            shift
+            for pathspec in "$@"; do
+              [[ -e "$pathspec" ]] || { echo "Missing CI filter path: $pathspec" >&2; exit 1; }
+            done
+            set +e
+            git diff --quiet "$DIFF_RANGE" -- "$@"
+            local diff_status=$?
+            set -e
+            case "$diff_status" in
+              0)
+                echo "$output_name=false" >> "$GITHUB_OUTPUT"
+                echo "$output_name=false"
+                ;;
+              1)
+                echo "$output_name=true" >> "$GITHUB_OUTPUT"
+                echo "$output_name=true (matched):"
+                git diff --name-only "$DIFF_RANGE" -- "$@" | sed 's/^/  /'
+                ;;
+              *)
+                exit "$diff_status"
+                ;;
+            esac
+          }
 
-          case "$DIFF_STATUS" in
-            0) echo "changed=false" >> "$GITHUB_OUTPUT" ;;
-            1) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
-            *) exit "$DIFF_STATUS" ;;
-          esac
+          COMMON_PATHS=(
+            .github/workflows/ci.yml
+            .github/actions/
+            native-host/
+            src/app/common/native-host-artifacts.ts
+            src/app/common/native-host-protocol.ts
+            package.json
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+            tsconfig.base.json
+            tsconfig.json
+          )
+
+          check_paths native \
+            "${COMMON_PATHS[@]}" \
+            .github/workflows/release.yml \
+            scripts/native-host/
+
+          check_paths safari \
+            "${COMMON_PATHS[@]}" \
+            safari/ \
+            scripts/safari/ \
+            scripts/build/ \
+            scripts/constants.ts \
+            rspack.config.ts \
+            src/manifest.json \
+            src/demo/ \
+            src/app/common/demo-contracts.ts \
+            src/app/common/safari-native-client.ts \
+            src/app/background/safari-app-messages.ts \
+            src/app/background/demo-sources.ts \
+            src/app/options/safari-rule-authorization.ts \
+            src/app/options/components/InjectionsView/DemoCard.tsx
 
   native:
     name: Test native host
-    needs: native-changes
-    if: needs.native-changes.outputs.changed == 'true'
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -184,8 +226,8 @@ jobs:
 
   macos-helper:
     name: Test macOS helper
-    needs: native-changes
-    if: needs.native-changes.outputs.changed == 'true'
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -205,6 +247,8 @@ jobs:
 
   safari:
     name: Build and validate Safari app
+    needs: changes
+    if: needs.changes.outputs.safari == 'true'
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -227,7 +271,7 @@ jobs:
   check:
     name: check
     if: always()
-    needs: [lint, typecheck, test, package, locales, e2e, native-changes, native, macos-helper, safari]
+    needs: [lint, typecheck, test, package, locales, e2e, changes, native, macos-helper, safari]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -240,8 +284,8 @@ jobs:
             needs.package.result == 'success' &&
             needs.locales.result == 'success' &&
             needs.e2e.result == 'success' &&
-            needs.native-changes.result == 'success' &&
-            needs.safari.result == 'success' &&
+            needs.changes.result == 'success' &&
+            (needs.safari.result == 'success' || needs.safari.result == 'skipped') &&
             (needs.native.result == 'success' || needs.native.result == 'skipped') &&
             (needs.macos-helper.result == 'success' || needs.macos-helper.result == 'skipped') }}
         run: test "$PASSED" = true
