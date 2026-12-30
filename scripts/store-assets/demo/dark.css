@@ -1,0 +1,38 @@
+/* Dark theme for the staging shop */
+:root {
+  --bg: #0e1513;
+  --card: #18221f;
+  --line: #2b3a35;
+  --text: #ecf4f1;
+  --accent: #ffb454;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+header,
+.card {
+  background: var(--card);
+  border-color: var(--line);
+}
+
+.buy,
+.cart {
+  background: var(--accent);
+  color: #1d1406;
+}
+
+nav,
+.price {
+  color: #a9bab4;
+}
+
+.pic {
+  background: #22302b;
+}
+
+.st {
+  stroke: #dfe9e5;
+}

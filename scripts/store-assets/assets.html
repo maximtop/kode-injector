@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kode Injector store assets</title>
+<style>
+/* One frame per store asset. render.ts screenshots each frame at its exact size. */
+:root{--ink:#06281f;--mint-1:#d2f3e7;--mint-2:#86d5bb;--green:#007c65;--switch:#22a282;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#777;font-family:var(--sans);color:var(--ink)}
+.frame{position:relative;overflow:hidden;margin:0 0 24px}
+.slide{width:1280px;height:800px;background:#fff}
+.cap{display:grid;place-items:center;height:132px;background:linear-gradient(100deg,var(--mint-1),var(--mint-2));font-size:58px;font-weight:750;letter-spacing:-.022em;white-space:nowrap}
+.stage{position:absolute;inset:132px 0 0;overflow:hidden}
+.stage>img,.crop img{position:absolute;display:block}
+.bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:20px;height:60px;padding:0 24px;background:#e4ebe8;border-bottom:1px solid #c5d2cd;z-index:2}
+.bar .url{flex:1;height:40px;padding:0 20px;border-radius:20px;background:#fff;font:500 21px/40px var(--sans);color:#22322d;white-space:nowrap;overflow:hidden}
+.bar svg{width:26px;height:26px;fill:none;stroke:#4b5d57;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bar img{width:30px;height:30px;flex:none}
+.crop{position:absolute;overflow:hidden}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;bottom:14px;z-index:3;white-space:nowrap;font-size:23px;font-weight:700}
+.pill{padding:9px 20px;border-radius:12px;background:#2b2622;color:#fff}
+.pill.on{background:#7ee2b8;color:#05281c}
+.file{display:inline-flex;align-items:center;gap:11px;padding:9px 16px;border-radius:12px;background:#fff;color:#1d2b27;font:500 20px/31px var(--mono)}
+.file b{font-weight:800;color:var(--green)}
+.divider{position:absolute;top:60px;bottom:0;left:638px;width:4px;background:var(--mint-2);z-index:3}
+/* slide 3: a neutral code editor, deliberately not any real product's UI */
+.ide{position:absolute;inset:0 auto 0 0;width:600px;background:#101a17;color:#d9e6e1;font:500 25px/40px var(--mono)}
+.ide .tab{display:inline-block;height:60px;padding:0 28px;background:#1a2723;border-bottom:3px solid #7ee2b8;line-height:58px;font-size:22px}
+.ide pre{margin:22px 0 0;font:inherit}
+.ide .l{display:block;padding:0 24px 0 28px;white-space:pre}
+.ide i{font-style:normal;color:#5f746c;display:inline-block;width:52px}
+.ide .hl{background:#2b4a3f;box-shadow:inset 6px 0 #ffb454}
+.k{color:#7ee2b8}.v{color:#ffd9a0}.c{color:#7b9188}
+.sw{display:inline-block;width:22px;height:22px;border-radius:5px;background:#ffb454;vertical-align:-3px;margin-right:10px}
+.popup{position:absolute;right:28px;top:74px;width:700px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #0003,0 24px 70px #000b;z-index:4}
+.popup img{display:block;width:700px}
+/* promo tiles */
+.promo{background:linear-gradient(120deg,#c4eedf 0%,#8bd9bf 55%,#4dbb9b 100%)}
+.tile{width:440px;height:280px}
+.brand{display:flex;align-items:center;font-weight:780;letter-spacing:-.035em;white-space:nowrap}
+.tile .brand{position:absolute;left:28px;right:28px;top:50px;justify-content:center;gap:14px;font-size:44px}
+.tile .brand img{width:74px;height:74px}
+.big{display:flex;align-items:center}
+.chip{display:grid;place-items:center;background:#fff;font-family:var(--mono);font-weight:800;box-shadow:0 2px 8px #06281f2e}
+.tile .big{position:absolute;left:0;right:0;top:158px;justify-content:center;gap:14px}
+.tile .chip{height:66px;padding:0 20px;border-radius:14px;font-size:40px}
+.switch{position:relative;flex:none;border-radius:99px;background:var(--green)}
+.switch::after{content:"";position:absolute;border-radius:50%;background:#fff}
+.tile .switch{width:116px;height:66px}.tile .switch::after{width:52px;height:52px;right:7px;top:7px}
+.marquee{width:1400px;height:560px}
+.marquee .copy{position:absolute;left:200px;top:122px}
+.marquee .brand{gap:18px;font-size:46px}.marquee .brand img{width:78px;height:78px}
+.marquee h1{margin:34px 0 0;font-size:72px;line-height:1.06;letter-spacing:-.04em;font-weight:780;white-space:nowrap}
+.marquee .card{position:absolute;left:776px;top:130px;width:424px;height:300px;border-radius:28px;background:#fff;box-shadow:0 18px 50px #06281f40;padding:0 34px}
+.marquee .line{display:flex;align-items:center;justify-content:space-between;height:150px}
+.marquee .line+.line{border-top:2px solid #dfe9e5}
+.marquee .chip{height:84px;padding:0 24px;border-radius:16px;font-size:52px;background:#e6f6f1;box-shadow:none}
+.marquee .switch{width:128px;height:72px}.marquee .switch::after{width:56px;height:56px;right:8px;top:8px}
+</style></head><body>
+
+<section class="frame slide" id="slide-1-result"><div class="cap">Your JS and CSS on live pages</div>
+<div class="stage"><div class="bar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><div class="url">staging.demo-shop.example</div><img src="../../src/assets/img/icon-128.png" alt=""></div>
+<div class="crop" style="left:0;top:60px;width:640px;height:608px"><img src="../../build/store-assets/captures/page-before.png" width="1280" alt=""></div>
+<div class="crop" style="left:640px;top:60px;width:640px;height:608px"><img src="../../build/store-assets/captures/page-after.png" width="1280" style="left:-640px" alt=""></div>
+<div class="divider"></div>
+<div class="tag" style="left:48px"><span class="pill">Before</span></div>
+<div class="tag" style="left:666px"><span class="pill on">After</span><span class="file"><b>JS</b>stock-badges.js</span><span class="file"><b>CSS</b>dark.css</span></div>
+</div></section>
+
+<section class="frame slide" id="slide-2-new-rule"><div class="cap">Point a site at local files</div>
+<div class="stage"><img src="../../build/store-assets/captures/editor-light.png" width="1280" alt=""></div></section>
+
+<section class="frame slide" id="slide-3-edit-reload"><div class="cap">Edit in any editor, then reload</div>
+<div class="stage"><div class="ide"><span class="tab">dark.css</span><pre><span class="l"><i>2</i><span class="k">:root</span> {</span><span class="l"><i>3</i>  --bg: <span class="v">#0e1513</span>;</span><span class="l"><i>4</i>  --card: <span class="v">#18221f</span>;</span><span class="l"><i>5</i>  --line: <span class="v">#2b3a35</span>;</span><span class="l"><i>6</i>  --text: <span class="v">#ecf4f1</span>;</span><span class="l hl"><i>7</i>  --accent: <span class="sw"></span><span class="v">#ffb454</span>;</span><span class="l"><i>8</i>}</span><span class="l"><i>9</i></span><span class="l"><i>10</i><span class="k">body</span> {</span><span class="l"><i>11</i>  background: <span class="v">var(--bg)</span>;</span><span class="l"><i>12</i>  color: <span class="v">var(--text)</span>;</span><span class="l"><i>13</i>}</span><span class="l"><i>14</i></span><span class="l"><i>15</i><span class="k">header</span>,</span></pre></div>
+<div class="crop" style="left:600px;top:0;width:680px;height:668px"><div class="bar"><svg viewBox="0 0 24 24" style="stroke:#007c65;stroke-width:3.2;width:32px;height:32px"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><div class="url">staging.demo-shop.example</div></div>
+<img src="../../build/store-assets/captures/page-after.png" width="1331" style="left:-12px;top:60px" alt=""></div></div></section>
+
+<section class="frame slide" id="slide-4-popup"><div class="cap">Toggle a whole site or one file</div>
+<div class="stage"><div class="bar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><div class="url">staging.demo-shop.example</div><img src="../../src/assets/img/icon-128.png" alt=""></div>
+<div class="crop" style="left:0;top:60px;width:1280px;height:608px"><img src="../../build/store-assets/captures/page-css-only.png" width="1280" alt=""></div>
+<div class="popup"><img src="../../build/store-assets/captures/popup.png" alt=""></div></div></section>
+
+<section class="frame slide" id="slide-5-rules-dark"><div class="cap">All your rules in one place</div>
+<div class="stage"><img src="../../build/store-assets/captures/rules-dark.png" width="1280" alt=""></div></section>
+
+<section class="frame promo tile" id="small-tile-440x280"><div class="brand"><img src="../../src/assets/img/icon-128.png" alt="">Kode Injector</div>
+<div class="big"><span class="chip">JS</span><span class="chip">CSS</span><span class="switch"></span></div></section>
+
+<section class="frame promo marquee" id="marquee-1400x560"><div class="copy"><div class="brand"><img src="../../src/assets/img/icon-128.png" alt="">Kode Injector</div><h1>Your JS and CSS<br>on live pages</h1></div>
+<div class="card"><div class="line"><span class="chip">JS</span><span class="switch"></span></div><div class="line"><span class="chip">CSS</span><span class="switch"></span></div></div></section>
+</body></html>

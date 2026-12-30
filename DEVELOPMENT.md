@@ -89,6 +89,8 @@ pnpm safari:store:check # build and validate an unsigned universal App Store arc
 pnpm safari:store:archive # build a signed App Store archive
 pnpm safari:store:validate # validate the existing signed archive
 pnpm safari:store:upload # explicitly upload the signed archive to App Store Connect
+pnpm store:capture # capture UI for the store images (see scripts/store-assets/README.md)
+pnpm store:render # render the store screenshots and promo tiles into assets/store/
 ```
 
 ## Build channels and browser targets
