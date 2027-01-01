@@ -26,7 +26,7 @@ Funkcie:
   kontextového okna na paneli nástrojov.
 - Použitie vstavaného prístupu Microsoft Edge k miestnym súborom alebo
   voliteľného Kode Injector Helpera iba na čítanie ako pokročilej alternatívy.
-- Rozhranie v 30 jazykoch so svetlým a tmavým motívom.
+- Rozhranie v 31 jazykoch so svetlým a tmavým motívom.
 
 Kode Injector nepoužíva analytickú službu, reklamu ani serverovú časť
 prevádzkovanú vývojárom. Keď sa pravidlo zhoduje, vybraný kód sa sprístupní

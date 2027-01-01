@@ -27,7 +27,7 @@ tasarımcılar için geliştirilmiştir.
   sitenin durumunu değiştirin.
 - Microsoft Edge'in yerleşik yerel dosya erişimini kullanın veya gelişmiş bir
   alternatif olarak salt okunur Kode Injector Helper'ı seçin.
-- Arayüzü açık ve koyu temalarla 30 dilde kullanın.
+- Arayüzü açık ve koyu temalarla 31 dilde kullanın.
 
 Kode Injector'da analiz hizmeti, reklam veya geliştirici tarafından işletilen
 bir arka uç yoktur. Bir kural eşleştiğinde seçilen kod yapılandırılmış web

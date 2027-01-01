@@ -16,7 +16,7 @@ Značajke:
 - Omogućavanje ili onemogućavanje pojedinačnih datoteka, jedne web-stranice ili svih injekcija odjednom.
 - Pregled odgovarajućih pravila i promjena stanja trenutačne web-stranice iz skočnog prozora alatne trake.
 - Upotreba ugrađenog pristupa lokalnim datotekama u pregledniku Microsoft Edge ili Kode Injector Helpera samo za čitanje kao napredne mogućnosti.
-- Sučelje na 30 jezika sa svijetlom i tamnom temom.
+- Sučelje na 31 jeziku sa svijetlom i tamnom temom.
 
 Kode Injector nema analitiku, oglase ni pozadinski servis kojim upravlja razvojni programer. Kada se pravilo podudara, odabrani kôd izlaže se stranici konfigurirane web-lokacije, a URL JavaScript datoteke uključuje se u dijagnostički zapis konzole te stranice. Konfigurirajte samo kôd i web-stranice kojima vjerujete. Pojedinosti potražite u pravilima privatnosti.
 

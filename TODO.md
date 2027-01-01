@@ -28,7 +28,7 @@
       440x280 small promo tile, 1400x560 marquee) to the Chrome Web Store
       dashboard
 - [ ] Localize the store listing description for the top store languages
-      (the extension UI already ships 30 locales — mention that in the listing)
+      (the extension UI already ships 31 locales — mention that in the listing)
 - [ ] Add a short demo GIF/video (add a rule -> reload -> injected) for the
       store listing and the README
 - [ ] Refresh the README hero: feature bullets under the screenshot, dark-mode

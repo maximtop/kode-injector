@@ -21,7 +21,7 @@ import type { I18nInterface, Locale } from '@adguard/translate';
  */
 class I18n implements I18nInterface {
     /**
-     * Stateless catalog service for this bundle.
+     * Catalog service that caches the loaded locales of this bundle.
      */
     private readonly translationService = new TranslationService({
         /**
@@ -91,7 +91,6 @@ class I18n implements I18nInterface {
         try {
             if (this.store) {
                 await this.store.init(preference);
-                this.currentLocale = this.store.currentLocale;
             } else {
                 this.currentLocale = await this.translationService.loadLocaleData(preference);
             }
@@ -114,7 +113,6 @@ class I18n implements I18nInterface {
         try {
             if (this.store) {
                 await this.store.setLocalePreference(preference);
-                this.currentLocale = this.store.currentLocale;
             } else {
                 this.currentLocale = await this.translationService.loadLocaleData(preference);
             }

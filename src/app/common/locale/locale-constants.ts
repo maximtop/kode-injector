@@ -21,6 +21,7 @@ export const AVAILABLE_LOCALES = [
     'ar', 'bg', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi',
     'fr', 'he', 'hr', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'pl',
     'pt_BR', 'ro', 'ru', 'sk', 'sv', 'th', 'tr', 'uk', 'vi', 'zh_CN',
+    'zh_TW',
 ] as const;
 
 /**
@@ -83,6 +84,7 @@ export const LANGUAGE_NAMES: Record<AvailableLocale, string> = {
     uk: 'Українська',
     vi: 'Tiếng Việt',
     zh_CN: '简体中文',
+    zh_TW: '繁體中文',
 };
 
 /**

@@ -50,6 +50,11 @@ export class TranslationStore {
     private initialized = false;
 
     /**
+     * Identifies the newest load, so that older loads cannot overwrite its result.
+     */
+    private latestRequest = 0;
+
+    /**
      * Creates a locale store.
      *
      * @param service Catalog service.
@@ -111,8 +116,14 @@ export class TranslationStore {
             this.userLocalePreference = preference;
         });
 
+        this.latestRequest += 1;
+        const request = this.latestRequest;
+
         try {
             const resolved = await this.service.loadLocaleData(preference);
+            if (request !== this.latestRequest) {
+                return;
+            }
             runInAction(() => {
                 this.currentLocale = resolved;
                 this.isLoading = false;
@@ -120,6 +131,9 @@ export class TranslationStore {
             });
         } catch (error) {
             log.error('[locale]: Failed to load locale', error);
+            if (request !== this.latestRequest) {
+                return;
+            }
             runInAction(() => {
                 this.currentLocale = BASE_LOCALE;
                 this.isLoading = false;

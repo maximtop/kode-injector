@@ -27,7 +27,7 @@ Funktioner:
   verktygsfältets popup-fönster.
 - Använd Microsoft Edges inbyggda åtkomst till lokala filer eller välj den
   skrivskyddade Kode Injector Helper som ett avancerat alternativ.
-- Använd gränssnittet på 30 språk med ljust och mörkt tema.
+- Använd gränssnittet på 31 språk med ljust och mörkt tema.
 
 Kode Injector använder ingen analystjänst, reklam eller backend som drivs av
 utvecklaren. När en regel matchar görs den valda koden tillgänglig för den

@@ -16,7 +16,7 @@ Funkce:
 - Zapnutí nebo vypnutí jednotlivých souborů, jednoho webu nebo všech injekcí najednou.
 - Zobrazení odpovídajících pravidel a změna stavu aktuálního webu z vyskakovacího okna na panelu nástrojů.
 - Použití integrovaného přístupu Microsoft Edge k místním souborům nebo volitelného Kode Injector Helperu pouze pro čtení jako pokročilé alternativy.
-- Rozhraní ve 30 jazycích se světlým a tmavým motivem.
+- Rozhraní ve 31 jazycích se světlým a tmavým motivem.
 
 Kode Injector nepoužívá analytickou službu, reklamu ani server provozovaný vývojářem. Když pravidlo odpovídá, vybraný kód je zpřístupněn stránce nakonfigurovaného webu a URL souboru JavaScriptu se uvede v diagnostickém záznamu konzole této stránky. Nastavujte pouze kód a weby, kterým důvěřujete. Podrobnosti najdete v zásadách ochrany osobních údajů.
 

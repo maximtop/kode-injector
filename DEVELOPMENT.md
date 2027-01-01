@@ -214,7 +214,7 @@ dismisses its warning after **Check again**. This path does not require the
 Native Host or `nativeMessaging`.
 
 To test Native Host as an optional Chromium method, expand **Advanced** in
-Options, choose **Use Native Host**, and accept the browser's permission request.
+Options, choose **Native Host**, and accept the browser's permission request.
 Chrome and Edge show their unpacked IDs on their extension-management pages. Copy
 `native-host/dev-extension-ids.example.json` to the gitignored
 `native-host/dev-extension-ids.json`, enter those IDs, and run the packaged
@@ -305,7 +305,7 @@ and target-page CSP behavior are outside this minimal scenario.
 ```
 src/
   manifest.json              # MV3 manifest (version injected at build time)
-  _locales/{...}/            # i18n message bundles (30 supported locales)
+  _locales/{...}/            # i18n message bundles (one per supported locale)
   assets/img/                # Extension icons
   app/
     background/              # Service worker
@@ -375,12 +375,12 @@ override the rules and options of the base files. Key conventions:
 
 Locale catalogs live in `src/_locales/<locale>/messages.json`. English is the
 canonical catalog: add a key there with a translator description, then add the
-same key to all 29 target catalogs. User-facing options and popup text must use
+same key to all other catalogs. User-facing options and popup text must use
 `translator.getMessage()`; technical file paths, URLs, the product name, and
 copyright text stay literal where appropriate.
 
 Run `pnpm locales:validate` after changing a catalog or UI copy. It checks the
-exact 30-directory set, key parity, non-empty messages, formatter structure,
+exact set from `AVAILABLE_LOCALES`, key parity, non-empty messages, formatter structure,
 manifest/source usage, and hardcoded component strings. The `@adguard/translate`
 validator is used for placeholder and plural compatibility. The selected
 language is persisted by the background service and synchronized to open UI
@@ -389,7 +389,7 @@ contexts without a reload.
 For a browser smoke test, build with `pnpm dev chrome`, load
 `build/dev/chrome/` as an
 unpacked extension, open the options page, switch languages, and verify that
-the form, table, popup, document language, and RTL direction update immediately.
+the rule editor, rule list, popup, document language, and RTL direction update immediately.
 
 ## TypeScript validation
 

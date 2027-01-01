@@ -16,7 +16,7 @@ Fitur:
 - Aktifkan atau nonaktifkan file tertentu, satu situs web, atau semua injeksi sekaligus.
 - Lihat aturan yang cocok dan ubah status situs saat ini dari pop-up bilah alat.
 - Gunakan akses file lokal bawaan Microsoft Edge, atau pilih Kode Injector Helper yang hanya-baca sebagai alternatif lanjutan.
-- Gunakan antarmuka dalam 30 bahasa dengan tema terang dan gelap.
+- Gunakan antarmuka dalam 31 bahasa dengan tema terang dan gelap.
 
 Kode Injector tidak memiliki layanan analitik, iklan, atau backend yang dioperasikan pengembang. Saat aturan cocok, kode yang dipilih diekspos ke halaman situs web yang dikonfigurasi, dan URL file JavaScript disertakan dalam log konsol diagnostik halaman tersebut. Hanya konfigurasikan kode dan situs web yang Anda percayai. Tinjau kebijakan privasi untuk detailnya.
 

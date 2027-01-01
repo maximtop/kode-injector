@@ -25,7 +25,7 @@ Tính năng:
   sổ bật lên trên thanh công cụ.
 - Sử dụng quyền truy cập tệp cục bộ tích hợp của Microsoft Edge hoặc chọn Kode
   Injector Helper chỉ có quyền đọc làm phương án nâng cao.
-- Sử dụng giao diện bằng 30 ngôn ngữ với giao diện sáng và tối.
+- Sử dụng giao diện bằng 31 ngôn ngữ với giao diện sáng và tối.
 
 Kode Injector không có dịch vụ phân tích, quảng cáo hoặc phần máy chủ do nhà
 phát triển vận hành. Khi một quy tắc phù hợp, mã đã chọn được cung cấp cho trang

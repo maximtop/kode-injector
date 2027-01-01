@@ -16,7 +16,7 @@ Funktionen:
 - Einzelne Dateien, eine Website oder alle Injektionen gleichzeitig aktivieren oder deaktivieren.
 - Passende Regeln anzeigen und den Status der aktuellen Website über das Pop-up in der Symbolleiste ändern.
 - Den integrierten Zugriff von Microsoft Edge auf lokale Dateien verwenden oder sich als erweiterte Alternative für den schreibgeschützten Kode Injector Helper entscheiden.
-- Die Oberfläche in 30 Sprachen sowie mit hellem und dunklem Design nutzen.
+- Die Oberfläche in 31 Sprachen sowie mit hellem und dunklem Design nutzen.
 
 Kode Injector nutzt weder Analysedienste noch Werbung oder ein vom Entwickler betriebenes Backend. Wenn eine Regel zutrifft, wird der ausgewählte Code für die Seite der konfigurierten Website bereitgestellt. Die URL der JavaScript-Datei wird außerdem in das Diagnoseprotokoll der Seitenkonsole aufgenommen. Konfigurieren Sie nur Code und Websites, denen Sie vertrauen. Weitere Einzelheiten finden Sie in der Datenschutzerklärung.
 
