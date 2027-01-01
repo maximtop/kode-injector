@@ -12,6 +12,6 @@ import {
 test('unknown preferences self-normalize to auto', () => {
     expect(toLocalePreference('de')).toBe('de');
     expect(toLocalePreference(LANGUAGE_AUTO)).toBe(LANGUAGE_AUTO);
-    expect(toLocalePreference('zh_TW')).toBe(LANGUAGE_AUTO);
+    expect(toLocalePreference('zh_HK')).toBe(LANGUAGE_AUTO);
     expect(toLocalePreference(null)).toBe(LANGUAGE_AUTO);
 });

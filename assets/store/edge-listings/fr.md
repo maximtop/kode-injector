@@ -16,7 +16,7 @@ Fonctionnalités :
 - Activer ou désactiver des fichiers individuels, un site web ou toutes les injections à la fois.
 - Afficher les règles correspondantes et modifier l’état du site actuel depuis la fenêtre pop-up de la barre d’outils.
 - Utiliser l’accès intégré de Microsoft Edge aux fichiers locaux ou, comme option avancée, activer Kode Injector Helper en lecture seule.
-- Utiliser l’interface dans 30 langues, avec un thème clair ou sombre.
+- Utiliser l’interface dans 31 langues, avec un thème clair ou sombre.
 
 Kode Injector ne comporte aucun service d’analyse, aucune publicité et aucun serveur géré par le développeur. Lorsqu’une règle correspond, le code sélectionné est exposé à la page du site web configuré, et l’URL du fichier JavaScript figure dans le journal de diagnostic de la console de cette page. Ne configurez que du code et des sites web auxquels vous faites confiance. Consultez la politique de confidentialité pour plus de détails.
 

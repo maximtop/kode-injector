@@ -28,7 +28,7 @@
       dark options page, rule editor, popup on a stage) and a 440x280 small
       promo tile in the new brand style
 - [ ] Localize the store listing description for the top store languages
-      (the extension UI already ships 30 locales — mention that in the listing)
+      (the extension UI already ships 31 locales — mention that in the listing)
 - [ ] Add a short demo GIF/video (add a rule -> reload -> injected) for the
       store listing and the README
 - [ ] Refresh the README hero: feature bullets under the screenshot, dark-mode

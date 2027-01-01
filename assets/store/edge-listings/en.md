@@ -24,7 +24,7 @@ Features:
   popup.
 - Use the browser's built-in local-file access in Microsoft Edge, or opt in to
   the read-only Kode Injector Helper as an advanced alternative.
-- Use the interface in 30 languages with light and dark themes.
+- Use the interface in 31 languages with light and dark themes.
 
 Kode Injector has no analytics service, advertising, or developer-operated
 backend. When a rule matches, the selected code is exposed to the configured

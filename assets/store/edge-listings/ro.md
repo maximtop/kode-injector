@@ -27,7 +27,7 @@ Funcții:
   fereastra pop-up a barei de instrumente.
 - Folosește accesul integrat al Microsoft Edge la fișiere locale sau, ca
   alternativă avansată, Kode Injector Helper doar în citire.
-- Oferă interfața în 30 de limbi, cu teme luminoasă și întunecată.
+- Oferă interfața în 31 de limbi, cu teme luminoasă și întunecată.
 
 Kode Injector nu are servicii de analiză, publicitate sau un backend operat de
 dezvoltator. Când o regulă corespunde, codul selectat este pus la dispoziția

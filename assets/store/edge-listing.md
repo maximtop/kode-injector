@@ -35,7 +35,7 @@ Features:
   popup.
 - Use the browser's built-in local-file access in Microsoft Edge, or opt in to
   the read-only Kode Injector Helper as an advanced alternative.
-- Use the interface in 30 languages with light and dark themes.
+- Use the interface in 31 languages with light and dark themes.
 
 Kode Injector has no analytics service, advertising, or developer-operated
 backend. When a rule matches, the selected code is exposed to the configured
@@ -63,7 +63,7 @@ prompt. Add a rule for a website, select your local code, and reload the page.
 - Large promotional tile: `assets/store/marquee-promo-tile.png` (1400×560)
 - Screenshots: `assets/store/screenshots/*.png` (five images, 1280×800)
 - Localized full descriptions and search terms:
-  `assets/store/edge-listings/*.md` (all 30 package locales)
+  `assets/store/edge-listings/*.md` (one per package locale)
 
 Use the same image set for every localized listing and copy each locale's text
 from its matching file in `assets/store/edge-listings/`.

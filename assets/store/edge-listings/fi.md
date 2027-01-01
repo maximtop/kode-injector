@@ -16,7 +16,7 @@ Ominaisuudet:
 - Ota käyttöön tai poista käytöstä yksittäisiä tiedostoja, yksi verkkosivusto tai kaikki injektiot kerralla.
 - Tarkastele vastaavia sääntöjä ja muuta nykyisen sivuston tilaa työkalupalkin ponnahdusikkunasta.
 - Käytä Microsoft Edgen sisäänrakennettua paikallisten tiedostojen käyttöä tai valitse lisäasetuksena vain luku -tilassa toimiva Kode Injector Helper.
-- Käytä käyttöliittymää 30 kielellä sekä vaalealla tai tummalla teemalla.
+- Käytä käyttöliittymää 31 kielellä sekä vaalealla tai tummalla teemalla.
 
 Kode Injector ei käytä analytiikkapalvelua, mainontaa tai kehittäjän ylläpitämää taustapalvelua. Kun sääntö vastaa sivustoa, valittu koodi annetaan määritetyn verkkosivuston sivun käyttöön ja JavaScript-tiedoston URL-osoite lisätään kyseisen sivun konsolin diagnostiikkalokiin. Määritä vain koodia ja verkkosivustoja, joihin luotat. Lisätietoja on tietosuojakäytännössä.
 
