@@ -71,7 +71,7 @@ Equivalent `pnpm` scripts:
 pnpm install   # install dependencies
 pnpm dev       # one-shot Chrome development build
 pnpm dev chrome --watch # watch one development target
-pnpm release   # release build for every browser
+pnpm release   # release build for Chrome, Edge, and Firefox
 pnpm lint      # run ESLint over the repository
 pnpm typecheck # validate TypeScript and TSX without emitting files
 pnpm test      # run build-helper and localization tests
@@ -89,19 +89,23 @@ pnpm safari:store:check # build and validate an unsigned universal App Store arc
 pnpm safari:store:archive # build a signed App Store archive
 pnpm safari:store:validate # validate the existing signed archive
 pnpm safari:store:upload # explicitly upload the signed archive to App Store Connect
+pnpm store:capture # capture UI for the store images (see scripts/store-assets/README.md)
+pnpm store:render # render the store screenshots and promo tiles into assets/store/
 ```
 
 ## Build channels and browser targets
 
 The build CLI accepts `chrome`, `edge`, `firefox`, or explicit `safari` as an
-optional browser subcommand. Omitting the browser continues to build the three
-store extension targets only:
+optional browser subcommand. Without one, `pnpm dev` builds Chrome only and
+`pnpm release` builds Chrome, Edge, and Firefox. Safari always needs its
+explicit subcommand:
 
 ```sh
 pnpm dev
 pnpm dev edge
 pnpm release
 pnpm release firefox
+pnpm release safari
 ```
 
 Development builds are emitted under `build/dev/<browser>/`; release builds
@@ -155,13 +159,14 @@ the next load, and rule mutations invalidate it immediately. The cache has no
 fixed TTL, but it disappears whenever Safari suspends or restarts the extension
 process.
 
-Watch mode requires one explicit development target:
+Watch mode rebuilds one development target, Chrome by default:
 
 ```sh
-pnpm dev chrome --watch
+pnpm start
+pnpm dev firefox --watch
 ```
 
-`pnpm dev --watch` and release watch commands fail by design.
+`pnpm start` runs `pnpm dev --watch`. Release watch commands fail by design.
 
 The Commander build entry point imports the typed `rspack.config.ts`
 configuration factory. Rspack's built-in SWC compiler handles TypeScript, TSX,
@@ -184,10 +189,12 @@ or background changes.
 
 ### Testing local-file access in unpacked builds
 
-Build every unpacked target:
+Build each unpacked target:
 
 ```sh
-pnpm dev
+pnpm dev chrome
+pnpm dev edge
+pnpm dev firefox
 ```
 
 - Load `build/dev/chrome/` from `chrome://extensions`.
@@ -335,6 +342,12 @@ scripts/
     cli.ts                  # Browser subcommands and watch validation
     archive-plugin.ts       # Browser ZIP archive plugin
     helpers.ts              # Manifest & locale transforms
+  deploy/                   # Release preparation for the store deploy workflows
+  locales/                  # Locale catalog validation
+  native-host/              # Native-host packaging and notarization
+  release/                  # Store release resolution
+  safari/                   # Safari app build, validation, and App Store upload
+  store-assets/             # Store screenshot and promo tile generator
 rspack.config.ts            # Typed Rspack and SWC config
 build/                      # Output (build/<channel>/<browser>)
 native-host/                # Shared Go native messaging host and installer

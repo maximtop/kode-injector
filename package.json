@@ -44,6 +44,8 @@
         "validate": "pnpm check",
         "lint": "eslint .",
         "typecheck": "tsc --noEmit",
+        "store:capture": "pnpm release chrome && tsx scripts/store-assets/capture.ts",
+        "store:render": "tsx scripts/store-assets/render.ts",
         "build": "pnpm dev",
         "start": "pnpm dev --watch",
         "package": "pnpm release"

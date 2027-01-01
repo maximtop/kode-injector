@@ -111,14 +111,14 @@
     transition: border-color 0.13s ease, translate 0.13s ease;
 
     &:hover {
-        border-color: color-mix(in oklch, var(--muted) 35%, var(--border));
+        border-color: color-mix(in oklab, var(--muted) 35%, var(--border));
         translate: 0 -1px;
     }
 
     /* Disabled rules dim through color, not opacity: text keeps AA
        contrast and the row's controls stay fully visible. */
     &.off {
-        background: color-mix(in oklch, var(--surface) 60%, var(--bg));
+        background: color-mix(in oklab, var(--surface) 60%, var(--bg));
 
         & .host {
             color: var(--muted);
@@ -174,7 +174,7 @@
     padding: 2px 7px;
     border-radius: 5px;
     background: var(--border);
-    color: color-mix(in oklch, var(--muted) 55%, var(--fg));
+    color: color-mix(in oklab, var(--muted) 55%, var(--fg));
     flex: none;
 }
 

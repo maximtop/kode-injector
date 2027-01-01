@@ -3,6 +3,10 @@
  *
  * Light values live on :root; the dark scheme overrides them under the
  * data-mantine-color-scheme attribute managed by Mantine.
+ *
+ * Mix tokens with color-mix(in oklab, ...). Release builds rewrite them to
+ * lab(), and Chromium then drops the hue of near-gray colors in oklch, which
+ * turns the mix reddish.
  */
 
 :root {

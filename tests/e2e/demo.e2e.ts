@@ -15,12 +15,8 @@ import {
     DEMO_TARGET_URL,
 } from '../../src/app/common/demo-contracts';
 
-import {
-    CHROME_EXTENSION_PATH,
-    createRule,
-    expect,
-    test,
-} from './fixtures';
+import { createRule } from './extension';
+import { CHROME_EXTENSION_PATH, expect, test } from './fixtures';
 
 import type { BrowserContext, Page, Worker } from '@playwright/test';
 

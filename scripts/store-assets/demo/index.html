@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7f0;color:#2b2622;font:500 18px/1.4 system-ui,-apple-system,sans-serif}
+header{display:flex;align-items:center;gap:36px;height:76px;padding:0 48px;background:#fff;border-bottom:1px solid #e9e0d3}
+.logo{font-size:25px;font-weight:750;letter-spacing:-.02em}
+nav{display:flex;gap:28px;color:#6d6257}
+.cart{margin-left:auto;padding:9px 20px;border-radius:99px;background:#2b2622;color:#fff;font-weight:650}
+main{padding:34px 48px}
+h1{margin:0 0 24px;font-size:42px;letter-spacing:-.03em;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{position:relative;background:#fff;border:1px solid #e9e0d3;border-radius:16px;padding:14px 14px 18px}
+.pic{display:grid;place-items:center;height:218px;border-radius:10px;background:#f3ebdf}
+.pic svg{width:150px;height:150px}
+.name{margin:14px 4px 0;font-size:20px;font-weight:650}
+.row{display:flex;align-items:center;justify-content:space-between;margin:10px 4px 0}
+.price{font-size:20px;color:#6d6257}
+.buy{border:0;border-radius:10px;padding:10px 18px;background:#b3492d;color:#fff;font:650 17px system-ui,-apple-system,sans-serif}
+.s1{fill:#b3492d}.s2{fill:#2b2622}.s3{fill:#d9a441}.s4{fill:#5f7d5a}.st{fill:none;stroke:#2b2622;stroke-width:6;stroke-linecap:round}
+</style></head><body>
+<header><div class="logo">Demo Shop</div><nav><span>Home</span><span>Kitchen</span><span>Office</span><span>Sale</span></nav><div class="cart">Cart · 2</div></header>
+<main><h1>New this week</h1>
+<div class="grid">
+<article class="card" data-sku="MUG-104" data-stock="12"><div class="pic"><svg viewBox="0 0 100 100"><path class="st" d="M66 42h8a11 11 0 0 1 0 24h-8" style="stroke:#b3492d"/><rect class="s1" x="24" y="32" width="44" height="46" rx="7"/><rect class="s3" x="24" y="46" width="44" height="8"/></svg></div><div class="name">Stoneware mug</div><div class="row"><span class="price">$18</span><button class="buy">Add</button></div></article>
+<article class="card" data-sku="PLT-220" data-stock="3"><div class="pic"><svg viewBox="0 0 100 100"><path class="s4" d="M49 56C28 52 24 34 26 22c16 2 25 14 23 34zM51 56c21-3 26-18 25-31-17 2-27 13-25 31z"/><path class="s1" d="M30 56h40l-6 28H36z"/></svg></div><div class="name">Clay planter</div><div class="row"><span class="price">$32</span><button class="buy">Add</button></div></article>
+<article class="card" data-sku="LMP-317" data-stock="0"><div class="pic"><svg viewBox="0 0 100 100"><path class="st" d="M50 52v28M34 82h32"/><path class="s3" d="M36 20h28l14 34H22z"/></svg></div><div class="name">Desk lamp</div><div class="row"><span class="price">$64</span><button class="buy">Add</button></div></article>
+<article class="card" data-sku="NTB-408" data-stock="27"><div class="pic"><svg viewBox="0 0 100 100"><rect class="s4" x="27" y="18" width="46" height="62" rx="5"/><rect class="s2" x="27" y="18" width="9" height="62" rx="3"/><rect x="44" y="30" width="20" height="11" rx="2" fill="#fbf7f0"/></svg></div><div class="name">Grid notebook</div><div class="row"><span class="price">$14</span><button class="buy">Add</button></div></article>
+</div></main></body></html>

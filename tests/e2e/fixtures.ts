@@ -13,9 +13,10 @@ import {
     expect,
     test as base,
     type BrowserContext,
-    type Page,
     type Worker,
 } from '@playwright/test';
+
+import { getExtensionArgs, getExtensionWorker } from './extension';
 
 const DEFAULT_EXTENSION_PATH = path.join('build', 'dev', 'chrome');
 const EXTENSION_PATH_ENV = 'KODE_INJECTOR_E2E_EXTENSION_PATH';
@@ -30,7 +31,6 @@ const MATCHING_HOSTNAME = 'localhost';
 const NON_MATCHING_HOSTNAME = '127.0.0.1';
 const LOOPBACK_BIND_ADDRESS = '::';
 const EXTENSION_SCHEME = 'chrome-extension:';
-const FILE_ACCESS_TEST_FLAG = '--disable-extensions-file-access-check';
 const JS_SOURCE = 'document.documentElement.dataset.kodeInjectorE2eJs = \'injected\';\n';
 const CSS_SOURCE = ':root { --kode-injector-e2e-css: injected; }\n';
 const TARGET_HTML = `<!doctype html>
@@ -70,39 +70,6 @@ interface ExtensionOptions {
      */
     extensionPath: string;
 }
-
-const NEW_INJECTION_BUTTON = '[data-testid="new-injection-btn"]';
-const EDITOR_FIELD = {
-    Site: '[data-testid="editor-site"]',
-    JavaScript: '[data-testid="editor-js"]',
-    Css: '[data-testid="editor-css"]',
-} as const;
-const EDITOR_SUBMIT = '[data-testid="editor-submit"]';
-
-/**
- * Creates an injection rule through the options UI.
- *
- * @param optionsPage Options page handle.
- * @param site Hostname entered into the editor.
- * @param jsFileUrl Optional JavaScript file URL.
- * @param cssFileUrl Optional CSS file URL.
- */
-export const createRule = async (
-    optionsPage: Page,
-    site: string,
-    jsFileUrl: string | null,
-    cssFileUrl: string | null,
-): Promise<void> => {
-    await optionsPage.locator(NEW_INJECTION_BUTTON).click();
-    await optionsPage.locator(EDITOR_FIELD.Site).fill(site);
-    if (jsFileUrl) {
-        await optionsPage.locator(EDITOR_FIELD.JavaScript).fill(jsFileUrl);
-    }
-    if (cssFileUrl) {
-        await optionsPage.locator(EDITOR_FIELD.Css).fill(cssFileUrl);
-    }
-    await optionsPage.locator(EDITOR_SUBMIT).click();
-};
 
 const listen = (server: Server): Promise<number> => {
     return new Promise((resolve, reject) => {
@@ -152,11 +119,7 @@ export const test = base.extend<ExtensionFixtures & ExtensionOptions>({
             context = await chromium.launchPersistentContext(userDataDir, {
                 channel: 'chromium',
                 headless,
-                args: [
-                    FILE_ACCESS_TEST_FLAG,
-                    `--disable-extensions-except=${extensionPath}`,
-                    `--load-extension=${extensionPath}`,
-                ],
+                args: getExtensionArgs(extensionPath),
             });
             await provide(context);
         } finally {
@@ -169,16 +132,7 @@ export const test = base.extend<ExtensionFixtures & ExtensionOptions>({
     },
 
     serviceWorker: async ({ context }, provide) => {
-        const serviceWorker = context.serviceWorkers()[0]
-            ?? await context.waitForEvent('serviceworker');
-        const fileAccessAllowed = await serviceWorker.evaluate(() => {
-            return chrome.extension.isAllowedFileSchemeAccess();
-        });
-        expect(
-            fileAccessAllowed,
-            'The isolated Chromium profile must allow extension file access',
-        ).toBe(true);
-        await provide(serviceWorker);
+        await provide(await getExtensionWorker(context));
     },
 
     extensionId: async ({ serviceWorker }, provide) => {
