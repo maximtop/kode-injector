@@ -252,6 +252,20 @@ test('Chrome preserves a persisted native-host selection', async () => {
     expect(storage.writes).toHaveLength(0);
 });
 
+test('keeps a saved supported language without a repair write', async () => {
+    const storage = new FakeStorage({
+        [SETTINGS.APP_ENABLED]: true,
+        [SETTINGS.LOCAL_SOURCE_ACCESS_METHOD]: LocalSourceAccessMethod.Browser,
+        [SETTINGS.SELECTED_LANGUAGE]: 'zh_TW',
+    });
+    const service = new SettingsService(storage, BrowserTarget.Chrome);
+
+    await service.init();
+
+    expect(service.getSelectedLanguage()).toBe('zh_TW');
+    expect(storage.writes).toHaveLength(0);
+});
+
 test('invalid language repairs to auto', async () => {
     const storage = new FakeStorage({
         [SETTINGS.APP_ENABLED]: true,

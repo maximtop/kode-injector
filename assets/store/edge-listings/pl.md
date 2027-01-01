@@ -16,7 +16,7 @@ Funkcje:
 - Włączanie i wyłączanie pojedynczych plików, jednej witryny lub wszystkich wstrzyknięć jednocześnie.
 - Wyświetlanie pasujących reguł i zmiana stanu bieżącej witryny z poziomu wyskakującego okna paska narzędzi.
 - Korzystanie z wbudowanego dostępu Microsoft Edge do plików lokalnych albo wybór działającego tylko w trybie odczytu Kode Injector Helper jako opcji zaawansowanej.
-- Interfejs w 30 językach z jasnym i ciemnym motywem.
+- Interfejs w 31 językach z jasnym i ciemnym motywem.
 
 Kode Injector nie zawiera usługi analitycznej, reklam ani backendu obsługiwanego przez dewelopera. Gdy reguła pasuje, wybrany kod jest udostępniany stronie skonfigurowanej witryny, a adres URL pliku JavaScript trafia do diagnostycznego dziennika konsoli tej strony. Konfiguruj tylko kod i witryny, którym ufasz. Szczegóły znajdziesz w polityce prywatności.
 

@@ -16,7 +16,7 @@ Funzionalità:
 - Attivazione o disattivazione di singoli file, di un sito web o di tutte le iniezioni insieme.
 - Visualizzazione delle regole corrispondenti e modifica dello stato del sito corrente dal pop-up della barra degli strumenti.
 - Uso dell’accesso ai file locali integrato in Microsoft Edge oppure, come opzione avanzata, di Kode Injector Helper in sola lettura.
-- Interfaccia in 30 lingue con temi chiaro e scuro.
+- Interfaccia in 31 lingue con temi chiaro e scuro.
 
 Kode Injector non include servizi di analisi, pubblicità o backend gestiti dallo sviluppatore. Quando una regola corrisponde, il codice selezionato viene esposto alla pagina del sito configurato e l’URL del file JavaScript viene incluso nel registro diagnostico della console della pagina. Configura solo codice e siti web di cui ti fidi. Consulta l’informativa sulla privacy per i dettagli.
 

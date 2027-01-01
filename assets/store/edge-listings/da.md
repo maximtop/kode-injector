@@ -16,7 +16,7 @@ Funktioner:
 - Aktivér eller deaktiver enkelte filer, ét websted eller alle injektioner på én gang.
 - Se matchende regler, og skift det aktuelle websteds tilstand fra pop op-vinduet på værktøjslinjen.
 - Brug Microsoft Edges indbyggede adgang til lokale filer, eller tilvælg den skrivebeskyttede Kode Injector Helper som en avanceret mulighed.
-- Brug brugerfladen på 30 sprog med lyst og mørkt tema.
+- Brug brugerfladen på 31 sprog med lyst og mørkt tema.
 
 Kode Injector benytter ingen analysetjeneste, reklamer eller backend, der drives af udvikleren. Når en regel matcher, bliver den valgte kode tilgængelig for siden på det konfigurerede websted, og JavaScript-filens URL medtages i sidens diagnostiske konsollog. Konfigurer kun kode og websteder, du har tillid til. Læs privatlivspolitikken for at få flere oplysninger.
 

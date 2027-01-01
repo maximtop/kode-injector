@@ -47,7 +47,7 @@ separate application. Open the extension's details in the browser and enable
 Firefox reads local files through the separately installed **Kode Injector
 Helper**. Chrome and Edge can use the same read-only helper as an optional
 advanced alternative. Expand **Advanced** under the local-file access method in
-Kode Injector settings and choose **Use Native Host** to request the browser
+Kode Injector settings and choose **Native Host** to request the browser
 permission and switch methods.
 
 Safari for macOS is not yet listed in the Mac App Store. Its read-only helper
@@ -154,11 +154,9 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for full setup details.
 2. Navigate to a website where you want to inject code.
 3. Click the **Kode Injector** toolbar icon, then click the settings button to
    open the options page.
-4. In the **Add injection** form, enter the site hostname, a `file:///` path to
-   your JavaScript file, and a `file:///` path to your CSS file, then click
-   **Add injection**.
-5. Reload the target site — your JavaScript and CSS are now injected
-   automatically.
+4. Click **New rule**, enter the site hostname and a `file:///` path to a
+   JavaScript file, a CSS file, or both, then click **Add rule**.
+5. Reload the target site — your code is now injected automatically.
 
 ## Features
 
@@ -168,8 +166,10 @@ Create rules that map a website hostname to local JavaScript and CSS files.
 Each rule specifies:
 
 - **Site** — the hostname to match (e.g. `example.com`).
-- **JS file path** — a `file:///` URL to a JavaScript file.
-- **CSS file path** — a `file:///` URL to a CSS file.
+- **JavaScript file** — a `file:///` URL to a JavaScript file.
+- **CSS file** — a `file:///` URL to a CSS file.
+
+At least one of the two files is required.
 
 Matching rules are applied automatically whenever you visit the site.
 
@@ -179,7 +179,7 @@ Chrome and Edge initially read configured `file:///` URLs through the browser.
 This preserves the extension's established behavior and requires only the
 browser-managed **Allow access to file URLs** toggle. The separately installed
 Native Host is optional and kept under **Advanced** in these browsers. Choosing
-**Use Native Host** requests the optional `nativeMessaging` permission;
+**Native Host** requests the optional `nativeMessaging` permission;
 declining the request leaves browser file access selected. If the selected
 Helper later becomes unavailable, the popup offers **Use browser file access**
 instead of implying that Helper is mandatory.
@@ -204,11 +204,12 @@ Safari process suspension or restart can clear the memory cache at any time.
 
 ### Manage injections
 
-Open the options page to view all your injection rules in a table. From there
+Open the options page to view all your rules as a list of cards. From there
 you can:
 
-- **Toggle** an injection on or off without deleting it.
-- **Delete** an injection permanently.
+- **Toggle** a rule, or one of its files, on or off without deleting it.
+- **Edit** or **duplicate** a rule.
+- **Delete** a rule permanently.
 - Click a file path to open the referenced local file in a new tab.
 
 ### Per-site control
@@ -225,8 +226,9 @@ when you are ready.
 ### Localized interface
 
 The interface is available in 31 languages, including English and Russian.
-The options page header has a language selector; choose **Browser language** to
-follow the browser UI automatically, or select a specific language. Changes
+The **Settings** tab of the options page has an **Interface language**
+selector; choose **Browser language** to follow the browser UI automatically,
+or select a specific language. Changes
 apply immediately in open options pages and popups. Unsupported browser
 languages use English, and the extension preserves the browser's direction for
 Arabic, Persian, and Hebrew.
@@ -252,11 +254,11 @@ interface only.
 **My code isn't being injected.**
 
 Check that the injection rule's **Site** field matches the page's hostname,
-that the file paths are valid `file:///` URLs, and that the injection is enabled
-in the options table. Make sure the extension is not paused globally or disabled
+that the file paths are valid `file:///` URLs, and that the rule is enabled
+on the **Rules** tab of the options page. Make sure the extension is not paused globally or disabled
 for the current site via the popup.
 
-**The popup shows "No injections".**
+**The popup shows "No rules for this site".**
 
 No injection rules match the current site's hostname. Open the options page and
 add a rule for this site.
@@ -297,8 +299,8 @@ browser access.
 
 **How do I inject only JavaScript or only CSS?**
 
-Currently each rule requires both a JS and a CSS file path. If you only need
-one type, point the other field at an empty file.
+Fill in only the **JavaScript file** or only the **CSS file** field. A rule
+needs at least one of them.
 
 ---
 

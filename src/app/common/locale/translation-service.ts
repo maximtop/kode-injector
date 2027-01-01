@@ -18,7 +18,7 @@ import type {
 } from './locale-types';
 
 /**
- * Stateless locale loader and message lookup service.
+ * Loads and caches locale catalogs and looks up their messages.
  */
 export class TranslationService {
     /**

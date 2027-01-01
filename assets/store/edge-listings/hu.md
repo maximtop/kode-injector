@@ -16,7 +16,7 @@ Funkciók:
 - Egyes fájlok, egy webhely vagy az összes injekció egyidejű be- és kikapcsolása.
 - Az egyező szabályok megtekintése és az aktuális webhely állapotának módosítása az eszköztár felugró ablakából.
 - A Microsoft Edge beépített helyifájl-hozzáférésének használata, vagy speciális lehetőségként a csak olvasható Kode Injector Helper választása.
-- 30 nyelvű felület világos és sötét témával.
+- 31 nyelvű felület világos és sötét témával.
 
 A Kode Injector nem használ analitikai szolgáltatást vagy hirdetéseket, és nincs fejlesztő által üzemeltetett háttérrendszere. Egyező szabálynál a kiválasztott kód elérhetővé válik a beállított webhely oldalán, a JavaScript-fájl URL-je pedig bekerül az oldal diagnosztikai konzolnaplójába. Csak megbízható kódot és webhelyeket állítson be. A részleteket az adatvédelmi szabályzat ismerteti.
 

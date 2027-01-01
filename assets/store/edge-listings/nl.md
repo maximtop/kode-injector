@@ -16,7 +16,7 @@ Functies:
 - Schakel afzonderlijke bestanden, één website of alle injecties tegelijk in of uit.
 - Bekijk overeenkomende regels en wijzig de status van de huidige website via de werkbalkpop-up.
 - Gebruik de ingebouwde lokale bestandstoegang van Microsoft Edge of kies de alleen-lezen Kode Injector Helper als geavanceerd alternatief.
-- Gebruik de interface in 30 talen met lichte en donkere thema’s.
+- Gebruik de interface in 31 talen met lichte en donkere thema’s.
 
 Kode Injector heeft geen analyseservice, advertenties of een door de ontwikkelaar beheerde backend. Wanneer een regel overeenkomt, wordt de geselecteerde code beschikbaar voor de pagina van de geconfigureerde website en wordt de URL van het JavaScript-bestand opgenomen in het diagnostische consolelogboek van die pagina. Configureer alleen code en websites die u vertrouwt. Raadpleeg het privacybeleid voor meer informatie.
 

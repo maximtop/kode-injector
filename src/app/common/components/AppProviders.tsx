@@ -12,10 +12,7 @@ import { useEffect, type JSX, type ReactNode } from 'react';
 import { colorSchemeManager } from '../color-scheme';
 import { theme } from '../theme';
 
-/**
- * Text direction supported by the interface.
- */
-type Direction = 'ltr' | 'rtl';
+import type { TextDirection } from '../locale';
 
 /**
  * Props of the direction synchronization bridge.
@@ -24,7 +21,7 @@ interface DirectionBridgeProps {
     /**
      * Direction requested by the active locale.
      */
-    direction: Direction;
+    direction: TextDirection;
 }
 
 /**
@@ -54,7 +51,7 @@ interface AppProvidersProps {
     /**
      * Direction requested by the active locale.
      */
-    direction: Direction;
+    direction: TextDirection;
 
     /**
      * Application subtree.

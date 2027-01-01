@@ -16,7 +16,7 @@ Recursos:
 - Ative ou desative arquivos individuais, um site ou todas as injeções de uma só vez.
 - Veja as regras correspondentes e altere o estado do site atual pelo pop-up da barra de ferramentas.
 - Use o acesso integrado do Microsoft Edge a arquivos locais ou escolha o Kode Injector Helper somente leitura como uma alternativa avançada.
-- Use a interface em 30 idiomas com temas claro e escuro.
+- Use a interface em 31 idiomas com temas claro e escuro.
 
 O Kode Injector não tem serviço de análise, publicidade nem backend operado pelo desenvolvedor. Quando uma regra corresponde, o código selecionado é exposto à página do site configurado, e a URL do arquivo JavaScript é incluída no log de diagnóstico do console dessa página. Configure somente códigos e sites em que você confia. Consulte a política de privacidade para obter detalhes.
 

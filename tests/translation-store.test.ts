@@ -73,3 +73,54 @@ test('reapplying an active preference does not load again', async () => {
 
     expect(service.calls).toBe(1);
 });
+
+/**
+ * Creates a service whose loads settle only when the test says so.
+ *
+ * @returns Service and the controls of its loads in call order.
+ */
+const createDeferredService = () => {
+    const loads: { resolve: (locale: AvailableLocale) => void; reject: (error: Error) => void }[] = [];
+    return {
+        loads,
+        loadLocaleData(_preference?: LocalePreference): Promise<AvailableLocale> {
+            return new Promise((resolve, reject) => {
+                loads.push({ resolve, reject });
+            });
+        },
+    };
+};
+
+test('a slower earlier load does not override a newer choice', async () => {
+    const service = createDeferredService();
+    const store = new TranslationStore(service);
+    const first = store.setLocalePreference('zh_TW');
+    const second = store.setLocalePreference('en');
+
+    service.loads[1]!.resolve('en');
+    await second;
+    service.loads[0]!.resolve('zh_TW');
+    await first;
+
+    expect(store.userLocalePreference).toBe('en');
+    expect(store.currentLocale).toBe('en');
+    expect(store.isLoading).toBe(false);
+});
+
+test('a failed earlier load does not end or override a newer load', async () => {
+    const service = createDeferredService();
+    const store = new TranslationStore(service);
+    const first = store.setLocalePreference('ar');
+    const second = store.setLocalePreference('de');
+
+    service.loads[0]!.reject(new Error('load failed'));
+    await first;
+
+    expect(store.isLoading).toBe(true);
+
+    service.loads[1]!.resolve('de');
+    await second;
+
+    expect(store.currentLocale).toBe('de');
+    expect(store.isLoading).toBe(false);
+});

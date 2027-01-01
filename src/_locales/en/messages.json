@@ -420,7 +420,7 @@
         "description": "Label for the x86-64 Linux helper package."
     },
     "file_access_instructions": {
-        "message": "Open your browser's extension settings for Kode Injector and enable Access local files on your computer or Allow access to file URLs, then check again.",
+        "message": "Open your browser's extension settings for Kode Injector and enable Allow access to file URLs, then check again.",
         "description": "Instructions for enabling browser permission to read local injection files."
     },
     "file_access_open_extension_settings": {
@@ -516,7 +516,7 @@
         "description": "Explains the fixed embedded local-source method used by Safari."
     },
     "editor_safari_authorization_cancelled": {
-        "message": "Folder access was not granted. The rule was not saved.",
+        "message": "Access to this folder was not granted. The rule was not saved.",
         "description": "Rule editor error after cancelling Safari folder authorization."
     },
     "editor_safari_folder_not_found": {

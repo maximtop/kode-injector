@@ -5,6 +5,10 @@
 import type { AvailableLocale } from './locale-constants';
 import type { CheckLocaleResult } from './locale-types';
 
+const TRADITIONAL_CHINESE_LOCALE: AvailableLocale = 'zh_TW';
+const SIMPLIFIED_CHINESE_LOCALE: AvailableLocale = 'zh_CN';
+const CHINESE_LANGUAGE = 'zh';
+const CANTONESE_LANGUAGE = 'yue';
 const TRADITIONAL_CHINESE_REGIONS = new Set(['tw', 'hk', 'mo']);
 const SIMPLIFIED_CHINESE_REGIONS = new Set(['cn', 'sg']);
 
@@ -35,20 +39,26 @@ export const checkLocale = (
     }
 
     const parts = normalized.split('_');
-    if (parts[0] === 'zh') {
+    const isCantonese = parts[0] === CANTONESE_LANGUAGE;
+    if (parts[0] === CHINESE_LANGUAGE || isCantonese) {
         // A script subtag says which characters are read, so it outranks the region.
-        let target: string | undefined;
+        // Cantonese without either is written in Traditional Chinese.
+        let target: AvailableLocale | undefined;
         if (parts.includes('hant')) {
-            target = 'zh_tw';
+            target = TRADITIONAL_CHINESE_LOCALE;
         } else if (parts.includes('hans')) {
-            target = 'zh_cn';
+            target = SIMPLIFIED_CHINESE_LOCALE;
         } else if (parts.some((part) => TRADITIONAL_CHINESE_REGIONS.has(part))) {
-            target = 'zh_tw';
-        } else if (parts.length === 1 || parts.some((part) => SIMPLIFIED_CHINESE_REGIONS.has(part))) {
-            target = 'zh_cn';
+            target = TRADITIONAL_CHINESE_LOCALE;
+        } else if (parts.some((part) => SIMPLIFIED_CHINESE_REGIONS.has(part))) {
+            target = SIMPLIFIED_CHINESE_LOCALE;
+        } else if (isCantonese) {
+            target = TRADITIONAL_CHINESE_LOCALE;
+        } else if (parts.length === 1) {
+            target = SIMPLIFIED_CHINESE_LOCALE;
         }
 
-        const chinese = target ? lookup.get(target) : undefined;
+        const chinese = target ? lookup.get(target.toLowerCase()) : undefined;
         if (chinese) {
             return { suitable: true, locale: chinese };
         }

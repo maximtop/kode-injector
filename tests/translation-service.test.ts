@@ -19,6 +19,9 @@ const FIXTURES: Record<string, MessagesJson> = {
     de: {
         greeting: { message: 'Hallo' },
     },
+    zh_TW: {
+        greeting: { message: '您好' },
+    },
 };
 
 const createService = (browserLocale = 'en') => {
@@ -65,6 +68,14 @@ test('uses explicit preference instead of browser locale', async () => {
     const { service } = createService('en');
     expect(await service.loadLocaleData('de')).toBe('de');
     expect(service.getMessage('de', 'greeting')).toBe('Hallo');
+});
+
+test('loads the Traditional Chinese catalog for a Traditional Chinese browser tag', async () => {
+    const { service, calls } = createService('zh-Hant-TW');
+
+    expect(await service.loadLocaleData()).toBe('zh_TW');
+    expect(calls).toContain('extension://_locales/zh_TW/messages.json');
+    expect(service.getMessage('zh_TW', 'greeting')).toBe('您好');
 });
 
 test('returns English for unsupported browser locales', async () => {
