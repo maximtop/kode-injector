@@ -5,7 +5,7 @@
 > pages.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Kode Injector options page with injection rules" width="600">
+  <img src="assets/store/screenshots/slide-5-rules-dark.png" alt="Kode Injector options page with injection rules" width="600">
 </p>
 
 ## Description
@@ -120,7 +120,8 @@ and the unpacked-extension development flow.
 To run the latest development build from source:
 
 1. Clone the repository.
-2. Run `pnpm dev` to create development builds for Chrome, Edge, and Firefox.
+2. Run `pnpm dev chrome`, `pnpm dev edge`, or `pnpm dev firefox` to create a
+   development build for your browser.
 3. In Chrome or Edge, open the browser's extensions page and enable
    **Developer mode**.
 4. Click **Load unpacked** and select `build/dev/chrome/` for Chrome or
@@ -142,9 +143,8 @@ Store origin only; unpacked Edge remains supported through the explicit
 development-registration flow.
 
 For Safari on macOS, run `pnpm safari:build` and use the containing application
-flow described above. `pnpm dev` and `pnpm release` intentionally continue to
-build only Chrome, Edge, and Firefox; `pnpm dev safari` builds just the shared
-Safari WebExtension resources.
+flow described above. `pnpm dev safari` builds just the shared Safari
+WebExtension resources.
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for full setup details.
 

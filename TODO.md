@@ -24,9 +24,9 @@
       (map local build output to staging/prod, toggle per site, no rebuild) and
       repeat the main keywords ("inject JavaScript", "inject CSS", "userscript",
       "local files") naturally for store search
-- [ ] Upload fresh 1280x800 store screenshots of the redesigned UI (light +
-      dark options page, rule editor, popup on a stage) and a 440x280 small
-      promo tile in the new brand style
+- [ ] Upload the store visuals from `assets/store/` (five 1280x800 slides,
+      440x280 small promo tile, 1400x560 marquee) to the Chrome Web Store
+      dashboard
 - [ ] Localize the store listing description for the top store languages
       (the extension UI already ships 30 locales — mention that in the listing)
 - [ ] Add a short demo GIF/video (add a rule -> reload -> injected) for the

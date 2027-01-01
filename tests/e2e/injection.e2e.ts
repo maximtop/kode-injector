@@ -4,7 +4,8 @@
 
 import { STORAGE_KEYS } from '../../src/app/common/constants';
 
-import { createRule, expect, test } from './fixtures';
+import { createRule } from './extension';
+import { expect, test } from './fixtures';
 
 import type { Page, Worker } from '@playwright/test';
 
